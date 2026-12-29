@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SciMeta Pro v7 | Matriz Unificada y Antecedentes</title>
+    <title>SciMeta Pro v8 | Matriz Unificada, 36 URLs y Antecedentes</title>
     <style>
         :root {
             --primary: #2563eb;
@@ -43,7 +43,7 @@
         .search-bar {
             display: flex;
             gap: 10px;
-            max-width: 1280px;
+            max-width: 1320px;
             margin: 0 auto 12px auto;
             flex-wrap: wrap;
         }
@@ -76,7 +76,7 @@
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 10px 14px;
-            max-width: 1280px;
+            max-width: 1320px;
             margin: 0 auto;
             font-size: 0.84rem;
         }
@@ -173,7 +173,6 @@
 
         .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-        /* Solo Matriz Unificada a ancho completo */
         .main-layout {
             display: grid;
             grid-template-columns: 1fr;
@@ -259,7 +258,7 @@
 
 <div class="header">
     <h1>SciMeta Pro — Buscador Científico y Constructor de Antecedentes</h1>
-    <p class="subtitle">Consolidado en Matriz Unificada (listado de URLs oculto por defecto) · Ámbito y regla de fechas · Word (.doc) y .RIS.</p>
+    <p class="subtitle">Consolidado en Matriz Unificada · 36 URLs del directorio ocultas por defecto · Ámbito y regla de fechas · Word (.doc) y .RIS.</p>
 
     <div class="search-bar">
         <input type="text" id="queryInput" placeholder="Ej: lactancia materna exclusiva, desarrollo infantil temprano, enfermería..." autofocus>
@@ -322,8 +321,8 @@
 
 <div class="toolbar">
     <div class="stats-bar">
-        <span class="stat-pill slate" id="statUrls">URLs activas: 0/37</span>
-        <span class="stat-pill" id="statSources">PMC: 0 · OpenAlex: 0 · CrossRef: 0</span>
+        <span class="stat-pill slate" id="statUrls">URLs: 0/36</span>
+        <span class="stat-pill" id="statSources">JSON vivo → PMC: 0 · OA: 0 · OA-PE: 0 · CR: 0</span>
         <span class="stat-pill amber" id="statCriteria">Cumplen todo: 0</span>
         <span class="stat-pill" id="statTotal">Únicos: 0</span>
         <span class="stat-pill green" id="statRule">Regla fecha: OK</span>
@@ -347,7 +346,7 @@
 <div class="main-layout">
     <div class="screen-panel">
         <div class="screen-header">
-            <span>Matriz Unificada (Consolidado de Todas las URLs)</span>
+            <span>Matriz Unificada (Consolidado de Todas las Fuentes)</span>
             <div style="display:flex; gap:6px; align-items:center;">
                 <button class="btn btn-outline" style="padding:3px 8px; font-size:0.75rem;" onclick="seleccionarTodosMatriz(true)">Marcar todos</button>
                 <button class="btn btn-outline" style="padding:3px 8px; font-size:0.75rem;" onclick="seleccionarTodosMatriz(false)">Limpiar</button>
@@ -355,7 +354,7 @@
             </div>
         </div>
         <div class="screen-body" id="panelUnified">
-            <div class="empty-state">Escribe un tema y pulsa <strong>Analizar en vivo</strong> para ver el consolidado en la Matriz Unificada.</div>
+            <div class="empty-state">Escribe un tema y pulsa <strong>Analizar en vivo</strong> para consolidar en la Matriz Unificada.</div>
         </div>
     </div>
 </div>
@@ -373,6 +372,9 @@
                 </select>
                 <label style="font-size:0.85rem; font-weight:600;">N.° inicial Vancouver:</label>
                 <input type="number" id="startRefNum" value="16" min="1" style="width:70px; padding:6px;" onchange="actualizarVistasPrevias()">
+                <label style="font-size:0.84rem; font-weight:600; cursor:pointer;">
+                    <input type="checkbox" id="allowDraftExport" onchange="actualizarVistasPrevias()"> Borrador [POR VERIFICAR]
+                </label>
             </div>
         </div>
 
@@ -453,7 +455,7 @@
     let selectedSources = new Set(FUENTES_WORD.filter(f => f.checked).map(f => f.id));
 
     let lastQuery = "";
-    let rawResults = { pmc: [], openalex: [], crossref: [] };
+    let rawResults = { pmc: [], openalex: [], openalexPe: [], crossref: [] };
     let allUniqueList = [];
     let unifiedList = [];
     let selectedIds = new Set();
@@ -487,8 +489,10 @@
     }
 
     function actualizarConteoUrls() {
-        document.getElementById("statUrls").textContent = `URLs activas: ${selectedSources.size}/${FUENTES_WORD.length}`;
-        document.getElementById("dirCountLabel").textContent = `${selectedSources.size} de ${FUENTES_WORD.length} seleccionadas`;
+        const total = FUENTES_WORD.length;
+        const activas = selectedSources.size;
+        document.getElementById("statUrls").textContent = `URLs: ${activas}/${total}`;
+        document.getElementById("dirCountLabel").textContent = `${activas} de ${total} seleccionadas`;
     }
 
     function renderTabs() {
@@ -621,12 +625,15 @@
         if (!q) { alert("Escribe un tema para investigar."); return; }
         lastQuery = q;
         const enc = encodeURIComponent(q);
-        document.getElementById("panelUnified").innerHTML = `<div class="empty-state">Consultando fuentes en tiempo real para consolidar la Matriz Unificada...</div>`;
+        document.getElementById("panelUnified").innerHTML = `<div class="empty-state">Consultando conectores en paralelo para consolidar la Matriz Unificada...</div>`;
         selectedIds.clear();
 
-        const [pmc, openalex, crossref] = await Promise.all([fetchPMC(enc), fetchOpenAlex(enc), fetchCrossref(enc)]);
-        rawResults = { pmc, openalex, crossref };
-        document.getElementById("statSources").textContent = `PMC: ${pmc.length} · OpenAlex: ${openalex.length} · CrossRef: ${crossref.length}`;
+        const [pmc, openalex, openalexPe, crossref] = await Promise.all([
+            fetchPMC(enc), fetchOpenAlex(enc), fetchOpenAlexPeru(enc), fetchCrossref(enc)
+        ]);
+        rawResults = { pmc, openalex, openalexPe, crossref };
+        document.getElementById("statSources").textContent =
+            `JSON vivo → PMC: ${pmc.length} · OA: ${openalex.length} · OA-PE: ${openalexPe.length} · CR: ${crossref.length}`;
         recalcularMatrizYRender();
     }
 
@@ -660,6 +667,20 @@
         } catch { return []; }
     }
 
+    async function fetchOpenAlexPeru(q) {
+        try {
+            const res = await fetch(`https://api.openalex.org/works?search=${q}&filter=authorships.institutions.country_code:PE&per-page=25`);
+            const data = await res.json();
+            return (data.results || []).map(i => ({
+                source: "OpenAlex-PE", title: i.title || "Sin título",
+                authors: (i.authorships || []).slice(0, 6).map(a => a.author.display_name).join(", "),
+                year: i.publication_year || null, journal: i.primary_location?.source?.display_name || "",
+                doi: normalizeDoi(i.doi), url: i.doi || i.id, citations: i.cited_by_count || 0,
+                oa: Boolean(i.open_access?.is_oa), countryCode: "PE", country: "Perú"
+            }));
+        } catch { return []; }
+    }
+
     async function fetchCrossref(q) {
         try {
             const res = await fetch(`https://api.crossref.org/works?query=${q}&rows=25`);
@@ -676,7 +697,7 @@
 
     function recalcularMatrizYRender() {
         const map = new Map();
-        const all = [...rawResults.pmc, ...rawResults.openalex, ...rawResults.crossref];
+        const all = [...rawResults.pmc, ...rawResults.openalex, ...rawResults.openalexPe, ...rawResults.crossref];
         all.forEach(item => {
             const key = item.doi || normalizeText(item.title);
             if (!key) return;
@@ -853,18 +874,25 @@
             : `Este estudio aportará en mi investigación como antecedente vinculado a "${coincidencia}".`;
     }
 
+    function marcarSlot(val, placeholder, draftMode) {
+        const clean = String(val || "").trim();
+        if (clean) return clean;
+        return draftMode ? `[POR VERIFICAR: ${placeholder}]` : `[${placeholder}]`;
+    }
+
     function generarParrafo(a, idx) {
+        const draftMode = Boolean(document.getElementById("allowDraftExport")?.checked);
         const style = document.getElementById("citationStyle").value;
         const startNum = parseInt(document.getElementById("startRefNum").value, 10) || 1;
         const refNum = startNum + idx;
         const cita = style === "vancouver" ? `${a.primerAutor || "Autor"} et al (${refNum})` : `${a.primerAutor || "Autor"} et al. (${a.year || "s.f."})`;
         const cuerpo = [
-            `En ${a.pais || "[Lugar]"}, en el ${a.year || "[Año]"}, ${cita}, realizaron un estudio titulado “${a.title || "[Título]"}”`,
-            `donde su tipo de estudio fue ${a.tipoEstudio || "[Tipo de estudio]"}, con una población de ${a.poblacion || "[Población]"} y una muestra de ${a.muestra || "[Muestra]"},`,
-            `información que se recolectó a través de ${a.instrumento || "[Instrumento]"},`,
-            `con la prueba estadística de inferencia, principalmente ${a.prueba || "[Prueba estadística]"}`,
+            `En ${marcarSlot(a.pais, "Lugar", draftMode)}, en el ${marcarSlot(a.year, "Año", draftMode)}, ${cita}, realizaron un estudio titulado “${marcarSlot(a.title, "Título", draftMode)}”`,
+            `donde su tipo de estudio fue ${marcarSlot(a.tipoEstudio, "Tipo de estudio", draftMode)}, con una población de ${marcarSlot(a.poblacion, "Población", draftMode)} y una muestra de ${marcarSlot(a.muestra, "Muestra", draftMode)},`,
+            `información que se recolectó a través de ${marcarSlot(a.instrumento, "Instrumento", draftMode)},`,
+            `con la prueba estadística de inferencia, principalmente ${marcarSlot(a.prueba, "Prueba estadística", draftMode)}`,
             a.software ? `, además, para el procesamiento y análisis de datos se emplearon softwares estadísticos como ${a.software}` : "",
-            `; donde se obtuvieron los resultados de ${a.resultados || "[Resultados]"}.`
+            `; donde se obtuvieron los resultados de ${marcarSlot(a.resultados, "Resultados", draftMode)}.`
         ].join(" ").replace(/\s+,/g, ",").replace(/\s+;/g, ";").replace(/\.\./g, ".");
         const aporte = generarAporte(a);
         return aporte ? `${cuerpo}\n${aporte}` : cuerpo;
@@ -920,6 +948,7 @@
     }
 
     function exportarWord() {
+        const draftMode = Boolean(document.getElementById("allowDraftExport")?.checked);
         const errores = [];
         draftAntecedentes.forEach((a, idx) => {
             const faltantes = obtenerCamposFaltantes(a);
@@ -930,8 +959,8 @@
             } else if (card) card.classList.remove("missing");
         });
         const alertEl = document.getElementById("validationAlert");
-        if (errores.length) {
-            alertEl.innerHTML = `<strong>Completa los campos obligatorios antes de exportar:</strong><br>${errores.join("<br>")}`;
+        if (errores.length && !draftMode) {
+            alertEl.innerHTML = `<strong>Completa los campos obligatorios o activa "Borrador [POR VERIFICAR]":</strong><br>${errores.join("<br>")}`;
             alertEl.style.display = "block";
             return;
         }
@@ -942,12 +971,15 @@
         const styleLabel = style === "vancouver" ? "Vancouver" : "APA 7.ª edición";
 
         const bodyParagraphs = draftAntecedentes.map((a, idx) => generarParrafo(a, idx)
-            .split("\n").map(line => `<p style="text-align:justify; line-height:1.5; margin-bottom:10pt;">${escapeHtml(line)}</p>`).join("")).join("");
+            .split("\n").map(line => {
+                const safe = escapeHtml(line).replace(/\[POR VERIFICAR:[^\]]+\]/g, m => `<span style="background:#fef08a;">${m}</span>`);
+                return `<p style="text-align:justify; line-height:1.5; margin-bottom:10pt;">${safe}</p>`;
+            }).join("")).join("");
 
         const referenciasHTML = draftAntecedentes.map((a, idx) => {
             const doiText = a.doi ? (style === "vancouver" ? ` doi: ${escapeHtml(a.doi)}` : ` https://doi.org/${escapeHtml(a.doi)}`) : (a.url ? ` ${escapeHtml(a.url)}` : "");
-            if (style === "vancouver") return `<p style="margin-bottom:6pt; line-height:1.3;">${startNum + idx}. ${escapeHtml(a.authors || a.primerAutor)}. ${escapeHtml(a.title)}. ${escapeHtml(a.journal || "")}. ${escapeHtml(a.year)}.${doiText}</p>`;
-            return `<p style="margin-bottom:6pt; line-height:1.5; padding-left:1.27cm; text-indent:-1.27cm;">${escapeHtml(a.authors || a.primerAutor)} (${escapeHtml(a.year)}). ${escapeHtml(a.title)}. <i>${escapeHtml(a.journal || "")}</i>.${doiText}</p>`;
+            if (style === "vancouver") return `<p style="margin-bottom:6pt; line-height:1.3;">${startNum + idx}. ${escapeHtml(a.authors || a.primerAutor)}. ${escapeHtml(a.title)}. ${escapeHtml(a.journal || "")}. ${escapeHtml(a.year || "s.f.")}.${doiText}</p>`;
+            return `<p style="margin-bottom:6pt; line-height:1.5; padding-left:1.27cm; text-indent:-1.27cm;">${escapeHtml(a.authors || a.primerAutor)} (${escapeHtml(a.year || "s.f.")}). ${escapeHtml(a.title)}. <i>${escapeHtml(a.journal || "")}</i>.${doiText}</p>`;
         }).join("");
 
         const docContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman', serif; font-size:12pt; color:#000;"><h2 style="font-size:14pt;">Antecedentes de la Investigación (${styleLabel})</h2>${bodyParagraphs}<h2 style="font-size:14pt; margin-top:24pt;">Referencias Bibliográficas</h2>${referenciasHTML}</body></html>`;
@@ -955,7 +987,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `Antecedentes_${style}_${new Date().toISOString().slice(0, 10)}.doc`;
+        a.download = `Antecedentes_${style}_${draftMode ? "BORRADOR_" : ""}${new Date().toISOString().slice(0, 10)}.doc`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -966,7 +998,7 @@
         const sel = unifiedList.filter(i => selectedIds.has(i.id));
         const items = sel.length ? sel : unifiedList.slice(0, 10);
         if (!items.length) { alert("Primero realiza una búsqueda."); return; }
-        const ris = items.map(i => ["TY  - JOUR", `TI  - ${i.title}`, `AU  - ${i.authors}`, `JO  - ${i.journal}`, `PY  - ${i.year}`, i.doi ? `DO  - ${i.doi}` : "", `UR  - ${i.url}`, "ER  - "].filter(Boolean).join("\n")).join("\n\n");
+        const ris = items.map(i => ["TY  - JOUR", `TI  - ${i.title}`, `AU  - ${i.authors}`, `JO  - ${i.journal}`, `PY  - ${i.year || ""}`, i.doi ? `DO  - ${i.doi}` : "", `UR  - ${i.url}`, "ER  - "].filter(Boolean).join("\n")).join("\n\n");
         const blob = new Blob([ris], { type: "application/x-research-info-systems;charset=utf-8;" });
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
