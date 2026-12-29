@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SciMeta Pro v6 | Directorio Científico, Filtro y Antecedentes</title>
+    <title>SciMeta Pro v7 | Matriz Unificada y Antecedentes</title>
     <style>
         :root {
             --primary: #2563eb;
@@ -102,8 +102,9 @@
         .btn-amber { background: var(--amber); }
         .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
 
-        /* Panel de Directorio Clasificado */
+        /* Directorio oculto por defecto */
         .directory-box {
+            display: none;
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 14px;
@@ -112,6 +113,7 @@
             margin: 0 auto 14px auto;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         }
+        .directory-box.open { display: block; }
 
         .dir-top {
             display: flex;
@@ -122,20 +124,9 @@
             margin-bottom: 12px;
         }
 
-        .dir-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-        }
+        .dir-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-        .cat-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 12px;
-        }
-
+        .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
         .cat-tab {
             padding: 6px 12px;
             border-radius: 20px;
@@ -146,97 +137,31 @@
             font-weight: 600;
             cursor: pointer;
         }
-        .cat-tab.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
+        .cat-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-        .dir-sections {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 12px;
-        }
-
-        .dir-cat-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 12px;
-        }
-
+        .dir-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+        .dir-cat-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
         .dir-cat-title {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 0 0 8px 0;
-            padding-bottom: 5px;
-            border-bottom: 1px solid #cbd5e1;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            font-size: 0.86rem; font-weight: 700; color: #0f172a; margin: 0 0 8px 0;
+            padding-bottom: 5px; border-bottom: 1px solid #cbd5e1; display: flex; justify-content: space-between;
         }
-
         .source-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 0;
-            border-bottom: 1px dashed #e2e8f0;
-            font-size: 0.8rem;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            padding: 5px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.8rem;
         }
         .source-row:last-child { border-bottom: none; }
-
-        .source-left {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .source-name {
-            font-weight: 600;
-            color: #1e293b;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .access-tag {
-            font-size: 0.67rem;
-            padding: 1px 6px;
-            border-radius: 5px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
+        .source-left { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+        .source-name { font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .access-tag { font-size: 0.67rem; padding: 1px 6px; border-radius: 5px; font-weight: 700; white-space: nowrap; }
         .acc-libre { background: #dcfce7; color: #166534; }
         .acc-freemium { background: #fef3c7; color: #92400e; }
         .acc-sub { background: #fee2e2; color: #991b1b; }
-
-        .mini-link {
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 0.75rem;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        .mini-link:hover { text-decoration: underline; }
+        .mini-link { color: var(--primary); text-decoration: none; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
 
         .toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            max-width: 1520px;
-            margin: 0 auto 14px auto;
-            background: var(--card);
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            font-size: 0.85rem;
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 10px; max-width: 1520px; margin: 0 auto 14px auto; background: var(--card);
+            padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); font-size: 0.85rem;
         }
 
         .stats-bar { display: flex; gap: 8px; flex-wrap: wrap; font-weight: 600; }
@@ -244,13 +169,14 @@
         .stat-pill.purple { background: #f5f3ff; color: #5b21b6; }
         .stat-pill.amber { background: #fef3c7; color: #92400e; }
         .stat-pill.green { background: #ecfdf5; color: #065f46; }
+        .stat-pill.slate { background: #e2e8f0; color: #334155; }
 
         .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
+        /* Solo Matriz Unificada a ancho completo */
         .main-layout {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
-            gap: 16px;
+            grid-template-columns: 1fr;
             max-width: 1520px;
             margin: 0 auto;
         }
@@ -261,50 +187,29 @@
             border-radius: 12px;
             display: flex;
             flex-direction: column;
-            height: 520px;
+            min-height: 540px;
+            max-height: 78vh;
             overflow: hidden;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         }
 
         .screen-header {
-            background: #0f172a;
-            color: white;
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 600;
-            font-size: 0.9rem;
-            gap: 8px;
+            background: #0f172a; color: white; padding: 11px 16px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 0.92rem; gap: 8px;
         }
 
-        .screen-body {
-            flex: 1;
-            overflow-y: auto;
-            padding: 12px;
-            background: #f8fafc;
-        }
+        .screen-body { flex: 1; overflow-y: auto; padding: 14px; background: #f8fafc; }
 
         .result-card {
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 10px;
+            background: white; border: 1px solid #e2e8f0; border-radius: 8px;
+            padding: 12px; margin-bottom: 10px;
         }
         .result-card.selected { border: 2px solid var(--purple); background: #faf5ff; }
         .result-card.rule-warn { border-left: 4px solid var(--amber); }
 
-        .result-title {
-            color: var(--primary);
-            font-weight: 600;
-            text-decoration: none;
-            font-size: 0.93rem;
-            display: block;
-            margin-bottom: 4px;
-        }
+        .result-title { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.95rem; display: block; margin-bottom: 4px; }
         .result-title:hover { text-decoration: underline; }
-
         .result-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
 
         .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
@@ -321,78 +226,32 @@
         .b-rule-warn { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
         .card-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 8px;
-            padding-top: 6px;
-            border-top: 1px solid #f1f5f9;
-            font-size: 0.78rem;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 8px; padding-top: 6px; border-top: 1px solid #f1f5f9; font-size: 0.78rem;
         }
 
-        .empty-state { text-align: center; color: var(--muted); padding: 35px 20px; font-size: 0.92rem; }
+        .empty-state { text-align: center; color: var(--muted); padding: 45px 20px; font-size: 0.94rem; }
 
         .modal-bg {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.65);
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-            z-index: 100;
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+            justify-content: center; align-items: center; padding: 15px; z-index: 100;
         }
-
         .modal {
-            background: white;
-            width: 100%;
-            max-width: 1040px;
-            border-radius: 14px;
-            padding: 20px;
-            max-height: 92vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            background: white; width: 100%; max-width: 1040px; border-radius: 14px;
+            padding: 20px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
         }
-
-        .ant-form-card {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 14px;
-        }
+        .ant-form-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
         .ant-form-card.missing { border-color: var(--danger); background: #fef2f2; }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-bottom: 10px; }
         .field label { display: block; font-size: 0.75rem; font-weight: 700; color: #334155; margin-bottom: 3px; }
         .field input, .field textarea, .field select { width: 100%; padding: 7px 10px; font-size: 0.85rem; }
-
         .preview-box {
-            background: #fffbeb;
-            border-left: 4px solid #d97706;
-            padding: 10px 14px;
-            font-size: 0.86rem;
-            line-height: 1.5;
-            border-radius: 6px;
-            margin-top: 8px;
-            white-space: pre-wrap;
+            background: #fffbeb; border-left: 4px solid #d97706; padding: 10px 14px;
+            font-size: 0.86rem; line-height: 1.5; border-radius: 6px; margin-top: 8px; white-space: pre-wrap;
         }
-
         .validation-alert {
-            display: none;
-            background: #fef2f2;
-            border: 1px solid #fca5a5;
-            color: #991b1b;
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-size: 0.84rem;
-            margin-bottom: 12px;
+            display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b;
+            padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; margin-bottom: 12px;
         }
     </style>
 </head>
@@ -400,7 +259,7 @@
 
 <div class="header">
     <h1>SciMeta Pro — Buscador Científico y Constructor de Antecedentes</h1>
-    <p class="subtitle">Directorio clasificado del Word (37 fuentes) · Filtro por categoría y acceso · Buscar en todos · Ámbito y regla de fechas · Word (.doc) y .RIS.</p>
+    <p class="subtitle">Consolidado en Matriz Unificada (listado de URLs oculto por defecto) · Ámbito y regla de fechas · Word (.doc) y .RIS.</p>
 
     <div class="search-bar">
         <input type="text" id="queryInput" placeholder="Ej: lactancia materna exclusiva, desarrollo infantil temprano, enfermería..." autofocus>
@@ -417,6 +276,7 @@
         </select>
         <button class="btn btn-primary" onclick="iniciarBusqueda()">Analizar en vivo</button>
         <button class="btn btn-amber" onclick="buscarEnTodos()">Buscar en todos (pestañas)</button>
+        <button class="btn btn-outline" id="toggleDirBtn" onclick="toggleDirectorio()">URLs (oculto)</button>
     </div>
 
     <div class="date-rule-bar">
@@ -437,8 +297,8 @@
     </div>
 </div>
 
-<!-- DIRECTORIO CLASIFICADO COMO EN EL WORD -->
-<div class="directory-box">
+<!-- DIRECTORIO OCULTO POR DEFECTO -->
+<div class="directory-box" id="directoryBox">
     <div class="dir-top">
         <div>
             <strong>Filtro de Fuentes donde Buscar</strong>
@@ -456,15 +316,16 @@
             <button class="btn btn-primary" onclick="buscarEnSeleccionadas()">Buscar en marcadas</button>
         </div>
     </div>
-
     <div class="cat-tabs" id="catTabs"></div>
     <div class="dir-sections" id="dirSections"></div>
 </div>
 
 <div class="toolbar">
     <div class="stats-bar">
+        <span class="stat-pill slate" id="statUrls">URLs activas: 0/37</span>
+        <span class="stat-pill" id="statSources">PMC: 0 · OpenAlex: 0 · CrossRef: 0</span>
         <span class="stat-pill amber" id="statCriteria">Cumplen todo: 0</span>
-        <span class="stat-pill" id="statTotal">Únicos totales: 0</span>
+        <span class="stat-pill" id="statTotal">Únicos: 0</span>
         <span class="stat-pill green" id="statRule">Regla fecha: OK</span>
         <span class="stat-pill purple" id="statSelected">Listos para Word: 0</span>
     </div>
@@ -482,10 +343,11 @@
     </div>
 </div>
 
+<!-- SOLO MATRIZ UNIFICADA -->
 <div class="main-layout">
     <div class="screen-panel">
         <div class="screen-header">
-            <span>Matriz Unificada (Solo Criterio + Ámbito + Regla)</span>
+            <span>Matriz Unificada (Consolidado de Todas las URLs)</span>
             <div style="display:flex; gap:6px; align-items:center;">
                 <button class="btn btn-outline" style="padding:3px 8px; font-size:0.75rem;" onclick="seleccionarTodosMatriz(true)">Marcar todos</button>
                 <button class="btn btn-outline" style="padding:3px 8px; font-size:0.75rem;" onclick="seleccionarTodosMatriz(false)">Limpiar</button>
@@ -493,37 +355,7 @@
             </div>
         </div>
         <div class="screen-body" id="panelUnified">
-            <div class="empty-state">Elige las fuentes en el directorio, configura ámbito/regla de fechas y pulsa <strong>Analizar en vivo</strong> o <strong>Buscar en todos</strong>.</div>
-        </div>
-    </div>
-
-    <div class="screen-panel">
-        <div class="screen-header">
-            <span>Europe PMC / PubMed (En vivo)</span>
-            <span id="countPmc">0</span>
-        </div>
-        <div class="screen-body" id="panelPmc">
-            <div class="empty-state">Esperando consulta...</div>
-        </div>
-    </div>
-
-    <div class="screen-panel">
-        <div class="screen-header">
-            <span>OpenAlex — Citas, País y Ámbito</span>
-            <span id="countOpenAlex">0</span>
-        </div>
-        <div class="screen-body" id="panelOpenAlex">
-            <div class="empty-state">Esperando consulta...</div>
-        </div>
-    </div>
-
-    <div class="screen-panel">
-        <div class="screen-header">
-            <span>CrossRef — Registro Oficial DOI</span>
-            <span id="countCrossref">0</span>
-        </div>
-        <div class="screen-body" id="panelCrossref">
-            <div class="empty-state">Esperando consulta...</div>
+            <div class="empty-state">Escribe un tema y pulsa <strong>Analizar en vivo</strong> para ver el consolidado en la Matriz Unificada.</div>
         </div>
     </div>
 </div>
@@ -545,17 +377,13 @@
         </div>
 
         <div class="ant-form-card" style="background:#eef2ff; border-color:#93c5fd;">
-            <div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">
-                Insumo opcional: Objetivos e Hipótesis de tu investigación
-            </div>
+            <div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">Insumo opcional: Objetivos e Hipótesis de tu investigación</div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px;">
                 <input type="file" id="objHypFile" accept=".txt,.md" onchange="cargarArchivoObjHyp(event)">
                 <button class="btn" style="background:#1d4ed8; padding:5px 10px; font-size:0.78rem;" onclick="limpiarObjHyp()">Limpiar objetivos/hipótesis</button>
-                <span style="font-size:0.78rem; color:#475569;">
-                    Si está vacío, <strong>no</strong> se redactará el párrafo de aporte del estudio.
-                </span>
+                <span style="font-size:0.78rem; color:#475569;">Si está vacío, <strong>no</strong> se redactará el párrafo de aporte del estudio.</span>
             </div>
-            <textarea id="objHypText" rows="3" placeholder="Opcional: pega o sube aquí tus objetivos e hipótesis (ej. HE3: Existe relación entre el nivel de conocimiento y lactancia materna exclusiva)." oninput="actualizarVistasPrevias()"></textarea>
+            <textarea id="objHypText" rows="3" placeholder="Opcional: pega o sube aquí tus objetivos e hipótesis..." oninput="actualizarVistasPrevias()"></textarea>
         </div>
 
         <div class="validation-alert" id="validationAlert"></div>
@@ -578,7 +406,6 @@
     ];
 
     const FUENTES_WORD = [
-        // 1. Buscadores Académicos Multidisciplinarios
         { id: "scholar", cat: CATEGORIAS_WORD[0], nombre: "Google Académico (Google Scholar)", baseUrl: "https://scholar.google.es/", searchUrl: "https://scholar.google.es/scholar?q={q}", acceso: "Acceso libre", checked: true },
         { id: "semantic", cat: CATEGORIAS_WORD[0], nombre: "Semantic Scholar", baseUrl: "https://www.semanticscholar.org/", searchUrl: "https://www.semanticscholar.org/search?q={q}", acceso: "Acceso libre", checked: true },
         { id: "base", cat: CATEGORIAS_WORD[0], nombre: "BASE (Bielefeld Academic Search Engine)", baseUrl: "https://www.base-search.net/", searchUrl: "https://www.base-search.net/Search/Results?lookfor={q}", acceso: "Acceso libre", checked: false },
@@ -586,7 +413,6 @@
         { id: "openalex", cat: CATEGORIAS_WORD[0], nombre: "OpenAlex", baseUrl: "https://openalex.org/", searchUrl: "https://openalex.org/works?page=1&filter=default.search:{q}", acceso: "Acceso libre", checked: true },
         { id: "dimensions", cat: CATEGORIAS_WORD[0], nombre: "Dimensions", baseUrl: "https://www.dimensions.ai/", searchUrl: "https://app.dimensions.ai/discover/publication?search_text={q}", acceso: "Freemium", checked: false },
 
-        // 2. Bases de Datos y Revistas de Iberoamérica
         { id: "scielo", cat: CATEGORIAS_WORD[1], nombre: "SciELO", baseUrl: "https://scielo.org/", searchUrl: "https://search.scielo.org/?q={q}&lang=es", acceso: "Acceso libre", checked: true },
         { id: "redalyc", cat: CATEGORIAS_WORD[1], nombre: "Redalyc", baseUrl: "https://www.redalyc.org/", searchUrl: "https://www.redalyc.org/busquedaArticuloFiltros.oa?q={q}", acceso: "Acceso libre", checked: true },
         { id: "dialnet", cat: CATEGORIAS_WORD[1], nombre: "Dialnet", baseUrl: "https://dialnet.unirioja.es/", searchUrl: "https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO={q}", acceso: "Acceso libre", checked: false },
@@ -594,7 +420,6 @@
         { id: "lareferencia", cat: CATEGORIAS_WORD[1], nombre: "La Referencia", baseUrl: "https://www.lareferencia.info/", searchUrl: "https://www.lareferencia.info/vufind/Search/Results?lookfor={q}", acceso: "Acceso libre", checked: false },
         { id: "clacso", cat: CATEGORIAS_WORD[1], nombre: "CLACSO (Biblioteca Virtual)", baseUrl: "https://biblioteca.clacso.edu.ar/", searchUrl: "https://biblioteca.clacso.edu.ar/?s={q}", acceso: "Acceso libre", checked: false },
 
-        // 3. Bases de Datos Internacionales de Alto Impacto
         { id: "scopus", cat: CATEGORIAS_WORD[2], nombre: "Scopus", baseUrl: "https://www.scopus.com/", searchUrl: "https://www.scopus.com/", acceso: "Suscripción", checked: false },
         { id: "wos", cat: CATEGORIAS_WORD[2], nombre: "Web of Science (WoS)", baseUrl: "https://www.webofscience.com/", searchUrl: "https://www.webofscience.com/", acceso: "Suscripción", checked: false },
         { id: "sciencedirect", cat: CATEGORIAS_WORD[2], nombre: "ScienceDirect", baseUrl: "https://www.sciencedirect.com/", searchUrl: "https://www.sciencedirect.com/search?qs={q}", acceso: "Freemium", checked: false },
@@ -604,7 +429,6 @@
         { id: "tandf", cat: CATEGORIAS_WORD[2], nombre: "Taylor & Francis Online", baseUrl: "https://www.tandfonline.com/", searchUrl: "https://www.tandfonline.com/action/doSearch?AllField={q}", acceso: "Freemium", checked: false },
         { id: "wiley", cat: CATEGORIAS_WORD[2], nombre: "Wiley Online Library", baseUrl: "https://onlinelibrary.wiley.com/", searchUrl: "https://onlinelibrary.wiley.com/action/doSearch?AllField={q}", acceso: "Freemium", checked: false },
 
-        // 4. Repositorios de Tesis (Nacionales - Perú e Internacionales)
         { id: "alicia", cat: CATEGORIAS_WORD[3], nombre: "ALICIA (CONCYTEC - Perú)", baseUrl: "https://alicia.concytec.gob.pe/", searchUrl: "https://alicia.concytec.gob.pe/vufind/Search/Results?lookfor={q}", acceso: "Acceso libre", checked: true },
         { id: "renati", cat: CATEGORIAS_WORD[3], nombre: "RENATI (SUNEDU - Perú)", baseUrl: "https://renati.sunedu.gob.pe/", searchUrl: "https://renati.sunedu.gob.pe/", acceso: "Acceso libre", checked: false },
         { id: "cybertesis", cat: CATEGORIAS_WORD[3], nombre: "Cybertesis (UNMSM)", baseUrl: "https://cybertesis.unmsm.edu.pe/", searchUrl: "https://cybertesis.unmsm.edu.pe/discover?query={q}", acceso: "Acceso libre", checked: false },
@@ -614,7 +438,6 @@
         { id: "oatd", cat: CATEGORIAS_WORD[3], nombre: "OATD (Open Access Theses and Dissertations)", baseUrl: "https://oatd.org/", searchUrl: "https://oatd.org/oatd/search?q={q}", acceso: "Acceso libre", checked: false },
         { id: "ethos", cat: CATEGORIAS_WORD[3], nombre: "EThOS (British Library)", baseUrl: "https://ethos.bl.uk/", searchUrl: "https://ethos.bl.uk/", acceso: "Acceso libre", checked: false },
 
-        // 5. Bases de Datos Especializadas por Área
         { id: "pubmed", cat: CATEGORIAS_WORD[4], nombre: "PubMed (Salud y Biomedicina)", baseUrl: "https://pubmed.ncbi.nlm.nih.gov/", searchUrl: "https://pubmed.ncbi.nlm.nih.gov/?term={q}", acceso: "Acceso libre", checked: true },
         { id: "lilacs", cat: CATEGORIAS_WORD[4], nombre: "LILACS (Salud - Latinoamérica)", baseUrl: "https://lilacs.bvsalud.org/es/", searchUrl: "https://pesquisa.bvsalud.org/portal/?q={q}", acceso: "Acceso libre", checked: true },
         { id: "ieee", cat: CATEGORIAS_WORD[4], nombre: "IEEE Xplore (Ingeniería y Tecnología)", baseUrl: "https://ieeexplore.ieee.org/", searchUrl: "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText={q}", acceso: "Freemium", checked: false },
@@ -651,35 +474,35 @@
         if (e.key === "Enter") iniciarBusqueda();
     });
 
+    function toggleDirectorio() {
+        const box = document.getElementById("directoryBox");
+        const btn = document.getElementById("toggleDirBtn");
+        const open = box.classList.toggle("open");
+        btn.textContent = open ? "URLs (visible)" : "URLs (oculto)";
+    }
+
     function escapeHtml(str) {
         return String(str || "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function actualizarConteoUrls() {
+        document.getElementById("statUrls").textContent = `URLs activas: ${selectedSources.size}/${FUENTES_WORD.length}`;
+        document.getElementById("dirCountLabel").textContent = `${selectedSources.size} de ${FUENTES_WORD.length} seleccionadas`;
     }
 
     function renderTabs() {
-        const tabsEl = document.getElementById("catTabs");
         const labels = [{ key: "ALL", text: "Todas las categorías (5)" }, ...CATEGORIAS_WORD.map(c => ({ key: c, text: c }))];
-        tabsEl.innerHTML = labels.map(l => `
+        document.getElementById("catTabs").innerHTML = labels.map(l => `
             <button class="cat-tab ${activeCategory === l.key ? "active" : ""}" onclick="setCategory('${l.key.replace(/'/g, "\\'")}')">${escapeHtml(l.text)}</button>
         `).join("");
     }
 
-    function setCategory(cat) {
-        activeCategory = cat;
-        renderTabs();
-        renderDirectorio();
-    }
+    function setCategory(cat) { activeCategory = cat; renderTabs(); renderDirectorio(); }
 
     function getVisibleSources() {
         const acc = document.getElementById("accessFilter").value;
-        return FUENTES_WORD.filter(f => {
-            const catOk = activeCategory === "ALL" || f.cat === activeCategory;
-            const accOk = acc === "all" || f.acceso === acc;
-            return catOk && accOk;
-        });
+        return FUENTES_WORD.filter(f => (activeCategory === "ALL" || f.cat === activeCategory) && (acc === "all" || f.acceso === acc));
     }
 
     function accessClass(acc) {
@@ -691,50 +514,32 @@
     function renderDirectorio() {
         const visibles = getVisibleSources();
         const catsToShow = activeCategory === "ALL" ? CATEGORIAS_WORD : [activeCategory];
-        const sectionsEl = document.getElementById("dirSections");
-
-        sectionsEl.innerHTML = catsToShow.map(cat => {
+        document.getElementById("dirSections").innerHTML = catsToShow.map(cat => {
             const items = visibles.filter(f => f.cat === cat);
             if (!items.length) return "";
-            const rows = items.map(f => {
-                const checked = selectedSources.has(f.id) ? "checked" : "";
-                return `
-                    <div class="source-row">
-                        <div class="source-left">
-                            <input type="checkbox" ${checked} onchange="toggleSource('${f.id}')">
-                            <span class="source-name" title="${escapeHtml(f.nombre)}">${escapeHtml(f.nombre)}</span>
-                            <span class="access-tag ${accessClass(f.acceso)}">${escapeHtml(f.acceso)}</span>
-                        </div>
-                        <a class="mini-link" href="${escapeHtml(f.baseUrl)}" target="_blank">Abrir ↗</a>
+            const rows = items.map(f => `
+                <div class="source-row">
+                    <div class="source-left">
+                        <input type="checkbox" ${selectedSources.has(f.id) ? "checked" : ""} onchange="toggleSource('${f.id}')">
+                        <span class="source-name" title="${escapeHtml(f.nombre)}">${escapeHtml(f.nombre)}</span>
+                        <span class="access-tag ${accessClass(f.acceso)}">${escapeHtml(f.acceso)}</span>
                     </div>
-                `;
-            }).join("");
-
-            return `
-                <div class="dir-cat-card">
-                    <div class="dir-cat-title">
-                        <span>${escapeHtml(cat)}</span>
-                        <span style="font-size:0.75rem; color:var(--muted);">${items.length}</span>
-                    </div>
-                    ${rows}
+                    <a class="mini-link" href="${escapeHtml(f.baseUrl)}" target="_blank">Abrir ↗</a>
                 </div>
-            `;
-        }).join("") || `<div class="empty-state">No hay fuentes con ese filtro de acceso.</div>`;
-
-        document.getElementById("dirCountLabel").textContent = `${selectedSources.size} de ${FUENTES_WORD.length} seleccionadas`;
+            `).join("");
+            return `<div class="dir-cat-card"><div class="dir-cat-title"><span>${escapeHtml(cat)}</span><span>${items.length}</span></div>${rows}</div>`;
+        }).join("") || `<div class="empty-state">No hay fuentes con ese filtro.</div>`;
+        actualizarConteoUrls();
     }
 
     function toggleSource(id) {
         if (selectedSources.has(id)) selectedSources.delete(id);
         else selectedSources.add(id);
-        document.getElementById("dirCountLabel").textContent = `${selectedSources.size} de ${FUENTES_WORD.length} seleccionadas`;
+        actualizarConteoUrls();
     }
 
     function toggleSeleccionFiltrados(marcar) {
-        getVisibleSources().forEach(f => {
-            if (marcar) selectedSources.add(f.id);
-            else selectedSources.delete(f.id);
-        });
+        getVisibleSources().forEach(f => marcar ? selectedSources.add(f.id) : selectedSources.delete(f.id));
         renderDirectorio();
     }
 
@@ -743,10 +548,7 @@
         if (!q) { alert("Escribe primero el tema a consultar."); return; }
         const enc = encodeURIComponent(q);
         if (lista.length > 8 && !confirm(`Se abrirán ${lista.length} pestañas en tu navegador. ¿Continuar?`)) return;
-        lista.forEach(f => {
-            const url = f.searchUrl.replace("{q}", enc);
-            window.open(url, "_blank");
-        });
+        lista.forEach(f => window.open(f.searchUrl.replace("{q}", enc), "_blank"));
     }
 
     function buscarEnSeleccionadas() {
@@ -755,20 +557,11 @@
         abrirUrls(lista);
     }
 
-    function buscarEnTodos() {
-        abrirUrls(FUENTES_WORD);
-    }
+    function buscarEnTodos() { abrirUrls(FUENTES_WORD); }
 
-    function normalizeText(str) {
-        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "").slice(0, 70);
-    }
-    function normalizeSearch(str) {
-        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-    }
-    function normalizeDoi(doi) {
-        if (!doi) return "";
-        return doi.toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "").trim();
-    }
+    function normalizeText(str) { return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "").slice(0, 70); }
+    function normalizeSearch(str) { return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
+    function normalizeDoi(doi) { return !doi ? "" : doi.toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "").trim(); }
     function getFirstAuthorSurname(authorsStr) {
         if (!authorsStr) return "";
         const first = authorsStr.split(",")[0].trim();
@@ -786,8 +579,7 @@
     function clasificarAmbito(item) {
         const code = (item.countryCode || "").toUpperCase();
         const text = normalizeSearch(`${item.title} ${item.journal} ${item.country}`);
-        const regKeywords = normalizeSearch(document.getElementById("regionalKeywords").value)
-            .split(",").map(s => s.trim()).filter(Boolean);
+        const regKeywords = normalizeSearch(document.getElementById("regionalKeywords").value).split(",").map(s => s.trim()).filter(Boolean);
         if (regKeywords.some(k => text.includes(k))) return "regional";
         if (code === "PE" || text.includes("peru") || text.includes("minsa") || text.includes("essalud") || text.includes("concytec")) return "nacional";
         return "internacional";
@@ -797,9 +589,7 @@
         const fromY = parseInt(document.getElementById("yearFrom").value, 10) || 1900;
         const toY = parseInt(document.getElementById("yearTo").value, 10) || currentYear;
         const rule = document.getElementById("dateRule").value;
-        const minY = Math.min(fromY, toY);
-        const maxY = Math.max(fromY, toY);
-
+        const minY = Math.min(fromY, toY), maxY = Math.max(fromY, toY);
         if (!year) {
             if (rule === "include_undated" || rule === "warn_only") return { cumple: true, alerta: true, motivo: "Sin año (revisar)" };
             return { cumple: false, alerta: true, motivo: "Sin año" };
@@ -807,7 +597,6 @@
         let effMin = minY, effMax = maxY;
         if (rule === "last_5") { effMin = currentYear - 5; effMax = currentYear; }
         if (rule === "last_3") { effMin = currentYear - 3; effMax = currentYear; }
-
         const inRange = year >= effMin && year <= effMax;
         if (rule === "warn_only") return { cumple: true, alerta: !inRange, motivo: inRange ? `Regla ${effMin}-${effMax}` : `Fuera de ${effMin}-${effMax}` };
         return { cumple: inRange, alerta: !inRange, motivo: inRange ? `Regla ${effMin}-${effMax}` : `Fuera de ${effMin}-${effMax}` };
@@ -818,10 +607,7 @@
         if (!qNorm) return { cumple: true, score: 100 };
         const haystack = normalizeSearch(`${item.title} ${item.authors} ${item.journal}`);
         const mode = document.getElementById("matchMode").value;
-        if (mode === "exact_phrase") {
-            const ok = haystack.includes(qNorm);
-            return { cumple: ok, score: ok ? 100 : 0 };
-        }
+        if (mode === "exact_phrase") { const ok = haystack.includes(qNorm); return { cumple: ok, score: ok ? 100 : 0 }; }
         const tokens = qNorm.split(/\s+/).filter(t => t.length >= 2);
         if (!tokens.length) return { cumple: true, score: 100 };
         const hits = tokens.filter(t => haystack.includes(t)).length;
@@ -835,20 +621,18 @@
         if (!q) { alert("Escribe un tema para investigar."); return; }
         lastQuery = q;
         const enc = encodeURIComponent(q);
-
-        ["panelUnified", "panelPmc", "panelOpenAlex", "panelCrossref"].forEach(id => {
-            document.getElementById(id).innerHTML = `<div class="empty-state">Consultando base de datos en vivo...</div>`;
-        });
+        document.getElementById("panelUnified").innerHTML = `<div class="empty-state">Consultando fuentes en tiempo real para consolidar la Matriz Unificada...</div>`;
         selectedIds.clear();
 
         const [pmc, openalex, crossref] = await Promise.all([fetchPMC(enc), fetchOpenAlex(enc), fetchCrossref(enc)]);
         rawResults = { pmc, openalex, crossref };
+        document.getElementById("statSources").textContent = `PMC: ${pmc.length} · OpenAlex: ${openalex.length} · CrossRef: ${crossref.length}`;
         recalcularMatrizYRender();
     }
 
     async function fetchPMC(q) {
         try {
-            const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&format=json&pageSize=20`);
+            const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&format=json&pageSize=25`);
             const data = await res.json();
             return (data.resultList.result || []).map(i => ({
                 source: "PubMed/PMC", title: i.title || "Sin título", authors: i.authorString || "Autores no listados",
@@ -861,7 +645,7 @@
 
     async function fetchOpenAlex(q) {
         try {
-            const res = await fetch(`https://api.openalex.org/works?search=${q}&per-page=20`);
+            const res = await fetch(`https://api.openalex.org/works?search=${q}&per-page=25`);
             const data = await res.json();
             return (data.results || []).map(i => {
                 const code = (i.authorships?.[0]?.countries?.[0] || "").toUpperCase();
@@ -878,7 +662,7 @@
 
     async function fetchCrossref(q) {
         try {
-            const res = await fetch(`https://api.crossref.org/works?query=${q}&rows=20`);
+            const res = await fetch(`https://api.crossref.org/works?query=${q}&rows=25`);
             const data = await res.json();
             return (data.message.items || []).map(i => ({
                 source: "CrossRef", title: i.title ? i.title[0] : "Sin título",
@@ -921,11 +705,9 @@
         });
 
         unifiedList = allUniqueList.filter(i => i.cumpleTodo);
-        if (document.getElementById("autoSelectMatches")?.checked) {
-            selectedIds = new Set(unifiedList.map(i => i.id));
-        }
+        if (document.getElementById("autoSelectMatches")?.checked) selectedIds = new Set(unifiedList.map(i => i.id));
 
-        document.getElementById("statTotal").textContent = `Únicos totales: ${allUniqueList.length}`;
+        document.getElementById("statTotal").textContent = `Únicos: ${allUniqueList.length}`;
         document.getElementById("statCriteria").textContent = `Cumplen todo: ${unifiedList.length}`;
         document.getElementById("statRule").textContent = `Regla fecha: ${document.getElementById("yearFrom").value}–${document.getElementById("yearTo").value}`;
         renderizarTodo();
@@ -934,7 +716,7 @@
     function aplicarFiltros(lista) {
         const onlyOA = document.getElementById("onlyOA").checked;
         const sortOrder = document.getElementById("sortOrder").value;
-        let filtrada = lista.filter(i => !(onlyOA && !i.oa));
+        const filtrada = lista.filter(i => !(onlyOA && !i.oa));
         if (sortOrder === "relevance") filtrada.sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0) || b.citations - a.citations);
         if (sortOrder === "citations") filtrada.sort((a, b) => b.citations - a.citations);
         if (sortOrder === "newest") filtrada.sort((a, b) => (b.year || 0) - (a.year || 0));
@@ -947,7 +729,7 @@
         return `<span class="badge b-scope-int">Internacional</span>`;
     }
 
-    function crearTarjetaHTML(i, esUnificado = false) {
+    function crearTarjetaHTML(i) {
         const isSel = selectedIds.has(i.id);
         const scope = i.scope || clasificarAmbito(i);
         const dateEval = i.dateEval || evaluarReglaFecha(i.year);
@@ -955,7 +737,7 @@
         const dupBadge = (i.sources && i.sources.length > 1) ? `<span class="badge b-dup">En ${i.sources.length} bases</span>` : "";
         const oaBadge = i.oa ? `<span class="badge b-oa">Open Access</span>` : "";
         const citeBadge = `<span class="badge b-cite">Citas: ${i.citations}</span>`;
-        const matchBadge = esUnificado ? `<span class="badge b-match">${i.matchScore}%</span>` : "";
+        const matchBadge = `<span class="badge b-match">${i.matchScore}%</span>`;
         const ruleBadge = `<span class="badge ${dateEval.alerta ? "b-rule-warn" : "b-rule-ok"}">${escapeHtml(dateEval.motivo)}</span>`;
 
         return `
@@ -963,33 +745,28 @@
                 <div class="badges">${matchBadge}${badgeAmbito(scope)}${ruleBadge}${sourcesBadges}${dupBadge}${oaBadge}${citeBadge}</div>
                 <a class="result-title" href="${escapeHtml(i.url)}" target="_blank">${escapeHtml(i.title)}</a>
                 <div class="result-meta">${escapeHtml(i.authors)} • ${i.year || "s.f."} • ${escapeHtml(i.journal || "Sin revista")} ${i.country ? `• ${escapeHtml(i.country)}` : ""}</div>
-                ${esUnificado ? `
                 <div class="card-actions">
                     <label style="cursor:pointer; font-weight:600; color:#5b21b6;">
                         <input type="checkbox" ${isSel ? "checked" : ""} onchange="toggleSelect('${i.id.replace(/'/g, "\\'")}')"> Incluir en Word
                     </label>
-                </div>` : ""}
+                </div>
             </div>
         `;
     }
 
+    function relajarFiltrosMatriz() {
+        document.getElementById("scopeFilter").value = "all";
+        document.getElementById("matchMode").value = "min_70";
+        document.getElementById("dateRule").value = "warn_only";
+        recalcularMatrizYRender();
+    }
+
     function renderizarTodo() {
         const u = aplicarFiltros(unifiedList);
-        const pmc = aplicarFiltros(rawResults.pmc);
-        const oa = aplicarFiltros(rawResults.openalex);
-        const cr = aplicarFiltros(rawResults.crossref);
-
         document.getElementById("countUnified").textContent = u.length;
-        document.getElementById("countPmc").textContent = pmc.length;
-        document.getElementById("countOpenAlex").textContent = oa.length;
-        document.getElementById("countCrossref").textContent = cr.length;
-
         document.getElementById("panelUnified").innerHTML = u.length
-            ? u.map(i => crearTarjetaHTML(i, true)).join("")
-            : `<div class="empty-state">Ningún estudio cumple el criterio, ámbito y regla de fecha actuales.</div>`;
-        document.getElementById("panelPmc").innerHTML = pmc.length ? pmc.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
-        document.getElementById("panelOpenAlex").innerHTML = oa.length ? oa.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
-        document.getElementById("panelCrossref").innerHTML = cr.length ? cr.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
+            ? u.map(i => crearTarjetaHTML(i)).join("")
+            : `<div class="empty-state">Ningún estudio cumple el criterio, ámbito y regla de fecha actuales.<br><br><button class="btn btn-outline" onclick="relajarFiltrosMatriz()">Mostrar todos los únicos (${allUniqueList.length})</button></div>`;
         document.getElementById("statSelected").textContent = `Listos para Word: ${selectedIds.size}`;
     }
 
@@ -1062,9 +839,7 @@
         actualizarVistasPrevias();
     }
 
-    function obtenerObjHyp() {
-        return (document.getElementById("objHypText")?.value || "").trim() || objetivosHipotesisTexto;
-    }
+    function obtenerObjHyp() { return (document.getElementById("objHypText")?.value || "").trim() || objetivosHipotesisTexto; }
 
     function generarAporte(a) {
         const base = obtenerObjHyp();
@@ -1105,8 +880,7 @@
     }
 
     function renderizarFormularioAntecedentes() {
-        const container = document.getElementById("antecedentesList");
-        container.innerHTML = draftAntecedentes.map((a, idx) => {
+        document.getElementById("antecedentesList").innerHTML = draftAntecedentes.map((a, idx) => {
             const faltantes = obtenerCamposFaltantes(a);
             return `
             <div class="ant-form-card ${faltantes.length ? "missing" : ""}" id="card-${idx}">
