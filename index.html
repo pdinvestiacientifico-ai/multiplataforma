@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SciMeta Pro v5 | Ámbito, Regla de Fechas y Antecedentes</title>
+    <title>SciMeta Pro v6 | Directorio Científico, Filtro y Antecedentes</title>
     <style>
         :root {
             --primary: #2563eb;
@@ -33,7 +33,7 @@
             padding: 20px;
             border-radius: 14px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-            max-width: 1480px;
+            max-width: 1520px;
             margin: 0 auto 14px auto;
         }
 
@@ -43,7 +43,7 @@
         .search-bar {
             display: flex;
             gap: 10px;
-            max-width: 1180px;
+            max-width: 1280px;
             margin: 0 auto 12px auto;
             flex-wrap: wrap;
         }
@@ -76,7 +76,7 @@
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 10px 14px;
-            max-width: 1180px;
+            max-width: 1280px;
             margin: 0 auto;
             font-size: 0.84rem;
         }
@@ -88,18 +88,141 @@
             background: #0f172a;
             color: white;
             border: none;
-            padding: 9px 15px;
+            padding: 9px 14px;
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             transition: opacity 0.2s;
         }
         .btn:hover { opacity: 0.9; }
         .btn-primary { background: var(--primary); }
         .btn-success { background: var(--success); }
         .btn-purple { background: var(--purple); }
+        .btn-amber { background: var(--amber); }
         .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
+
+        /* Panel de Directorio Clasificado */
+        .directory-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            max-width: 1520px;
+            margin: 0 auto 14px auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .dir-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .dir-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .cat-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .cat-tab {
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: #334155;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .cat-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .dir-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 12px;
+        }
+
+        .dir-cat-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .dir-cat-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .source-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.8rem;
+        }
+        .source-row:last-child { border-bottom: none; }
+
+        .source-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .source-name {
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .access-tag {
+            font-size: 0.67rem;
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .acc-libre { background: #dcfce7; color: #166534; }
+        .acc-freemium { background: #fef3c7; color: #92400e; }
+        .acc-sub { background: #fee2e2; color: #991b1b; }
+
+        .mini-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .mini-link:hover { text-decoration: underline; }
 
         .toolbar {
             display: flex;
@@ -107,7 +230,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            max-width: 1480px;
+            max-width: 1520px;
             margin: 0 auto 14px auto;
             background: var(--card);
             padding: 12px 16px;
@@ -128,7 +251,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
             gap: 16px;
-            max-width: 1480px;
+            max-width: 1520px;
             margin: 0 auto;
         }
 
@@ -277,7 +400,7 @@
 
 <div class="header">
     <h1>SciMeta Pro — Buscador Científico y Constructor de Antecedentes</h1>
-    <p class="subtitle">Ámbito Internacional, Nacional y Regional · Rango de fechas con regla · Deduplicación por DOI · Exportación a Word (.doc) y .RIS.</p>
+    <p class="subtitle">Directorio clasificado del Word (37 fuentes) · Filtro por categoría y acceso · Buscar en todos · Ámbito y regla de fechas · Word (.doc) y .RIS.</p>
 
     <div class="search-bar">
         <input type="text" id="queryInput" placeholder="Ej: lactancia materna exclusiva, desarrollo infantil temprano, enfermería..." autofocus>
@@ -293,11 +416,12 @@
             <option value="min_70">Matriz: ≥70% coincidencia</option>
         </select>
         <button class="btn btn-primary" onclick="iniciarBusqueda()">Analizar en vivo</button>
+        <button class="btn btn-amber" onclick="buscarEnTodos()">Buscar en todos (pestañas)</button>
     </div>
 
     <div class="date-rule-bar">
-        <label>Desde: <input type="number" id="yearFrom" value="2021" min="1900" max="2030" onchange="recalcularMatrizYRender()"></label>
-        <label>Hasta: <input type="number" id="yearTo" value="2026" min="1900" max="2030" onchange="recalcularMatrizYRender()"></label>
+        <label>Desde: <input type="number" id="yearFrom" value="2021" min="1900" max="2035" onchange="recalcularMatrizYRender()"></label>
+        <label>Hasta: <input type="number" id="yearTo" value="2026" min="1900" max="2035" onchange="recalcularMatrizYRender()"></label>
         <label>Regla de fecha:
             <select id="dateRule" onchange="aplicarPresetReglaFecha(); recalcularMatrizYRender();">
                 <option value="strict_range">Estricto (rango + con año)</option>
@@ -308,9 +432,33 @@
             </select>
         </label>
         <label>Palabras clave regionales:
-            <input type="text" id="regionalKeywords" value="huanuco, tingo maria, leoncio prado, castillo grande, amazonia, selva central" style="width:270px; padding:5px 8px;" onchange="recalcularMatrizYRender()">
+            <input type="text" id="regionalKeywords" value="huanuco, tingo maria, leoncio prado, castillo grande, amazonia, selva central" style="width:260px; padding:5px 8px;" onchange="recalcularMatrizYRender()">
         </label>
     </div>
+</div>
+
+<!-- DIRECTORIO CLASIFICADO COMO EN EL WORD -->
+<div class="directory-box">
+    <div class="dir-top">
+        <div>
+            <strong>Filtro de Fuentes donde Buscar</strong>
+            <span id="dirCountLabel" style="color:var(--muted); font-size:0.84rem; margin-left:8px;">0 seleccionadas</span>
+        </div>
+        <div class="dir-filters">
+            <select id="accessFilter" onchange="renderDirectorio()">
+                <option value="all">Acceso: Todos</option>
+                <option value="Acceso libre">Acceso libre</option>
+                <option value="Freemium">Freemium</option>
+                <option value="Suscripción">Suscripción</option>
+            </select>
+            <button class="btn btn-outline" onclick="toggleSeleccionFiltrados(true)">Marcar visibles</button>
+            <button class="btn btn-outline" onclick="toggleSeleccionFiltrados(false)">Desmarcar visibles</button>
+            <button class="btn btn-primary" onclick="buscarEnSeleccionadas()">Buscar en marcadas</button>
+        </div>
+    </div>
+
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="dir-sections" id="dirSections"></div>
 </div>
 
 <div class="toolbar">
@@ -345,7 +493,7 @@
             </div>
         </div>
         <div class="screen-body" id="panelUnified">
-            <div class="empty-state">Configura el ámbito (Internacional/Nacional/Regional) y la regla de fechas, luego busca un tema.</div>
+            <div class="empty-state">Elige las fuentes en el directorio, configura ámbito/regla de fechas y pulsa <strong>Analizar en vivo</strong> o <strong>Buscar en todos</strong>.</div>
         </div>
     </div>
 
@@ -421,7 +569,66 @@
 </div>
 
 <script>
+    const CATEGORIAS_WORD = [
+        "1. Buscadores Académicos Multidisciplinarios",
+        "2. Bases de Datos y Revistas de Iberoamérica (Español / Portugués)",
+        "3. Bases de Datos Internacionales de Alto Impacto",
+        "4. Repositorios de Tesis (Nacionales - Perú e Internacionales)",
+        "5. Bases de Datos Especializadas por Área"
+    ];
+
+    const FUENTES_WORD = [
+        // 1. Buscadores Académicos Multidisciplinarios
+        { id: "scholar", cat: CATEGORIAS_WORD[0], nombre: "Google Académico (Google Scholar)", baseUrl: "https://scholar.google.es/", searchUrl: "https://scholar.google.es/scholar?q={q}", acceso: "Acceso libre", checked: true },
+        { id: "semantic", cat: CATEGORIAS_WORD[0], nombre: "Semantic Scholar", baseUrl: "https://www.semanticscholar.org/", searchUrl: "https://www.semanticscholar.org/search?q={q}", acceso: "Acceso libre", checked: true },
+        { id: "base", cat: CATEGORIAS_WORD[0], nombre: "BASE (Bielefeld Academic Search Engine)", baseUrl: "https://www.base-search.net/", searchUrl: "https://www.base-search.net/Search/Results?lookfor={q}", acceso: "Acceso libre", checked: false },
+        { id: "core", cat: CATEGORIAS_WORD[0], nombre: "CORE", baseUrl: "https://core.ac.uk/", searchUrl: "https://core.ac.uk/search?q={q}", acceso: "Acceso libre", checked: false },
+        { id: "openalex", cat: CATEGORIAS_WORD[0], nombre: "OpenAlex", baseUrl: "https://openalex.org/", searchUrl: "https://openalex.org/works?page=1&filter=default.search:{q}", acceso: "Acceso libre", checked: true },
+        { id: "dimensions", cat: CATEGORIAS_WORD[0], nombre: "Dimensions", baseUrl: "https://www.dimensions.ai/", searchUrl: "https://app.dimensions.ai/discover/publication?search_text={q}", acceso: "Freemium", checked: false },
+
+        // 2. Bases de Datos y Revistas de Iberoamérica
+        { id: "scielo", cat: CATEGORIAS_WORD[1], nombre: "SciELO", baseUrl: "https://scielo.org/", searchUrl: "https://search.scielo.org/?q={q}&lang=es", acceso: "Acceso libre", checked: true },
+        { id: "redalyc", cat: CATEGORIAS_WORD[1], nombre: "Redalyc", baseUrl: "https://www.redalyc.org/", searchUrl: "https://www.redalyc.org/busquedaArticuloFiltros.oa?q={q}", acceso: "Acceso libre", checked: true },
+        { id: "dialnet", cat: CATEGORIAS_WORD[1], nombre: "Dialnet", baseUrl: "https://dialnet.unirioja.es/", searchUrl: "https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO={q}", acceso: "Acceso libre", checked: false },
+        { id: "latindex", cat: CATEGORIAS_WORD[1], nombre: "Latindex", baseUrl: "https://www.latindex.org/", searchUrl: "https://www.latindex.org/latindex/inicio", acceso: "Acceso libre", checked: false },
+        { id: "lareferencia", cat: CATEGORIAS_WORD[1], nombre: "La Referencia", baseUrl: "https://www.lareferencia.info/", searchUrl: "https://www.lareferencia.info/vufind/Search/Results?lookfor={q}", acceso: "Acceso libre", checked: false },
+        { id: "clacso", cat: CATEGORIAS_WORD[1], nombre: "CLACSO (Biblioteca Virtual)", baseUrl: "https://biblioteca.clacso.edu.ar/", searchUrl: "https://biblioteca.clacso.edu.ar/?s={q}", acceso: "Acceso libre", checked: false },
+
+        // 3. Bases de Datos Internacionales de Alto Impacto
+        { id: "scopus", cat: CATEGORIAS_WORD[2], nombre: "Scopus", baseUrl: "https://www.scopus.com/", searchUrl: "https://www.scopus.com/", acceso: "Suscripción", checked: false },
+        { id: "wos", cat: CATEGORIAS_WORD[2], nombre: "Web of Science (WoS)", baseUrl: "https://www.webofscience.com/", searchUrl: "https://www.webofscience.com/", acceso: "Suscripción", checked: false },
+        { id: "sciencedirect", cat: CATEGORIAS_WORD[2], nombre: "ScienceDirect", baseUrl: "https://www.sciencedirect.com/", searchUrl: "https://www.sciencedirect.com/search?qs={q}", acceso: "Freemium", checked: false },
+        { id: "springer", cat: CATEGORIAS_WORD[2], nombre: "SpringerLink", baseUrl: "https://link.springer.com/", searchUrl: "https://link.springer.com/search?query={q}", acceso: "Freemium", checked: false },
+        { id: "doaj", cat: CATEGORIAS_WORD[2], nombre: "DOAJ (Directory of Open Access Journals)", baseUrl: "https://doaj.org/", searchUrl: "https://doaj.org/search/articles?q={q}", acceso: "Acceso libre", checked: false },
+        { id: "jstor", cat: CATEGORIAS_WORD[2], nombre: "JSTOR", baseUrl: "https://www.jstor.org/", searchUrl: "https://www.jstor.org/action/doBasicSearch?Query={q}", acceso: "Freemium", checked: false },
+        { id: "tandf", cat: CATEGORIAS_WORD[2], nombre: "Taylor & Francis Online", baseUrl: "https://www.tandfonline.com/", searchUrl: "https://www.tandfonline.com/action/doSearch?AllField={q}", acceso: "Freemium", checked: false },
+        { id: "wiley", cat: CATEGORIAS_WORD[2], nombre: "Wiley Online Library", baseUrl: "https://onlinelibrary.wiley.com/", searchUrl: "https://onlinelibrary.wiley.com/action/doSearch?AllField={q}", acceso: "Freemium", checked: false },
+
+        // 4. Repositorios de Tesis (Nacionales - Perú e Internacionales)
+        { id: "alicia", cat: CATEGORIAS_WORD[3], nombre: "ALICIA (CONCYTEC - Perú)", baseUrl: "https://alicia.concytec.gob.pe/", searchUrl: "https://alicia.concytec.gob.pe/vufind/Search/Results?lookfor={q}", acceso: "Acceso libre", checked: true },
+        { id: "renati", cat: CATEGORIAS_WORD[3], nombre: "RENATI (SUNEDU - Perú)", baseUrl: "https://renati.sunedu.gob.pe/", searchUrl: "https://renati.sunedu.gob.pe/", acceso: "Acceso libre", checked: false },
+        { id: "cybertesis", cat: CATEGORIAS_WORD[3], nombre: "Cybertesis (UNMSM)", baseUrl: "https://cybertesis.unmsm.edu.pe/", searchUrl: "https://cybertesis.unmsm.edu.pe/discover?query={q}", acceso: "Acceso libre", checked: false },
+        { id: "pucp", cat: CATEGORIAS_WORD[3], nombre: "Repositorio PUCP", baseUrl: "https://repositorio.pucp.edu.pe/", searchUrl: "https://repositorio.pucp.edu.pe/index/discover?query={q}", acceso: "Acceso libre", checked: false },
+        { id: "uni", cat: CATEGORIAS_WORD[3], nombre: "Repositorio UNI", baseUrl: "https://repositorio.uni.edu.pe/", searchUrl: "https://repositorio.uni.edu.pe/discover?query={q}", acceso: "Acceso libre", checked: false },
+        { id: "teseo", cat: CATEGORIAS_WORD[3], nombre: "TESEO (España)", baseUrl: "https://www.educacion.gob.es/teseo/", searchUrl: "https://www.educacion.gob.es/teseo/", acceso: "Acceso libre", checked: false },
+        { id: "oatd", cat: CATEGORIAS_WORD[3], nombre: "OATD (Open Access Theses and Dissertations)", baseUrl: "https://oatd.org/", searchUrl: "https://oatd.org/oatd/search?q={q}", acceso: "Acceso libre", checked: false },
+        { id: "ethos", cat: CATEGORIAS_WORD[3], nombre: "EThOS (British Library)", baseUrl: "https://ethos.bl.uk/", searchUrl: "https://ethos.bl.uk/", acceso: "Acceso libre", checked: false },
+
+        // 5. Bases de Datos Especializadas por Área
+        { id: "pubmed", cat: CATEGORIAS_WORD[4], nombre: "PubMed (Salud y Biomedicina)", baseUrl: "https://pubmed.ncbi.nlm.nih.gov/", searchUrl: "https://pubmed.ncbi.nlm.nih.gov/?term={q}", acceso: "Acceso libre", checked: true },
+        { id: "lilacs", cat: CATEGORIAS_WORD[4], nombre: "LILACS (Salud - Latinoamérica)", baseUrl: "https://lilacs.bvsalud.org/es/", searchUrl: "https://pesquisa.bvsalud.org/portal/?q={q}", acceso: "Acceso libre", checked: true },
+        { id: "ieee", cat: CATEGORIAS_WORD[4], nombre: "IEEE Xplore (Ingeniería y Tecnología)", baseUrl: "https://ieeexplore.ieee.org/", searchUrl: "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText={q}", acceso: "Freemium", checked: false },
+        { id: "acm", cat: CATEGORIAS_WORD[4], nombre: "ACM Digital Library (Computación)", baseUrl: "https://dl.acm.org/", searchUrl: "https://dl.acm.org/action/doSearch?AllField={q}", acceso: "Freemium", checked: false },
+        { id: "eric", cat: CATEGORIAS_WORD[4], nombre: "ERIC (Educación)", baseUrl: "https://eric.ed.gov/", searchUrl: "https://eric.ed.gov/?q={q}", acceso: "Acceso libre", checked: false },
+        { id: "arxiv", cat: CATEGORIAS_WORD[4], nombre: "arXiv (Física, Matemáticas, IA)", baseUrl: "https://arxiv.org/", searchUrl: "https://arxiv.org/search/?query={q}&searchtype=all", acceso: "Acceso libre", checked: false },
+        { id: "ssrn", cat: CATEGORIAS_WORD[4], nombre: "SSRN (Ciencias Sociales y Economía)", baseUrl: "https://www.ssrn.com/", searchUrl: "https://papers.ssrn.com/sol3/results.cfm?txtKey_Words={q}", acceso: "Freemium", checked: false },
+        { id: "psycinfo", cat: CATEGORIAS_WORD[4], nombre: "PsycINFO (Psicología)", baseUrl: "https://www.apa.org/pubs/databases/psycinfo", searchUrl: "https://www.apa.org/pubs/databases/psycinfo", acceso: "Suscripción", checked: false }
+    ];
+
     const currentYear = new Date().getFullYear();
+    let activeCategory = "ALL";
+    let selectedSources = new Set(FUENTES_WORD.filter(f => f.checked).map(f => f.id));
+
     let lastQuery = "";
     let rawResults = { pmc: [], openalex: [], crossref: [] };
     let allUniqueList = [];
@@ -440,30 +647,9 @@
 
     document.getElementById("yearTo").value = currentYear;
     document.getElementById("yearFrom").value = currentYear - 5;
-
     document.getElementById("queryInput").addEventListener("keypress", e => {
         if (e.key === "Enter") iniciarBusqueda();
     });
-
-    function normalizeText(str) {
-        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "").slice(0, 70);
-    }
-
-    function normalizeSearch(str) {
-        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-    }
-
-    function normalizeDoi(doi) {
-        if (!doi) return "";
-        return doi.toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "").trim();
-    }
-
-    function getFirstAuthorSurname(authorsStr) {
-        if (!authorsStr) return "";
-        const first = authorsStr.split(",")[0].trim();
-        const parts = first.split(" ");
-        return parts[parts.length - 1] || first;
-    }
 
     function escapeHtml(str) {
         return String(str || "")
@@ -473,28 +659,137 @@
             .replace(/"/g, "&quot;");
     }
 
+    function renderTabs() {
+        const tabsEl = document.getElementById("catTabs");
+        const labels = [{ key: "ALL", text: "Todas las categorías (5)" }, ...CATEGORIAS_WORD.map(c => ({ key: c, text: c }))];
+        tabsEl.innerHTML = labels.map(l => `
+            <button class="cat-tab ${activeCategory === l.key ? "active" : ""}" onclick="setCategory('${l.key.replace(/'/g, "\\'")}')">${escapeHtml(l.text)}</button>
+        `).join("");
+    }
+
+    function setCategory(cat) {
+        activeCategory = cat;
+        renderTabs();
+        renderDirectorio();
+    }
+
+    function getVisibleSources() {
+        const acc = document.getElementById("accessFilter").value;
+        return FUENTES_WORD.filter(f => {
+            const catOk = activeCategory === "ALL" || f.cat === activeCategory;
+            const accOk = acc === "all" || f.acceso === acc;
+            return catOk && accOk;
+        });
+    }
+
+    function accessClass(acc) {
+        if (acc === "Acceso libre") return "acc-libre";
+        if (acc === "Freemium") return "acc-freemium";
+        return "acc-sub";
+    }
+
+    function renderDirectorio() {
+        const visibles = getVisibleSources();
+        const catsToShow = activeCategory === "ALL" ? CATEGORIAS_WORD : [activeCategory];
+        const sectionsEl = document.getElementById("dirSections");
+
+        sectionsEl.innerHTML = catsToShow.map(cat => {
+            const items = visibles.filter(f => f.cat === cat);
+            if (!items.length) return "";
+            const rows = items.map(f => {
+                const checked = selectedSources.has(f.id) ? "checked" : "";
+                return `
+                    <div class="source-row">
+                        <div class="source-left">
+                            <input type="checkbox" ${checked} onchange="toggleSource('${f.id}')">
+                            <span class="source-name" title="${escapeHtml(f.nombre)}">${escapeHtml(f.nombre)}</span>
+                            <span class="access-tag ${accessClass(f.acceso)}">${escapeHtml(f.acceso)}</span>
+                        </div>
+                        <a class="mini-link" href="${escapeHtml(f.baseUrl)}" target="_blank">Abrir ↗</a>
+                    </div>
+                `;
+            }).join("");
+
+            return `
+                <div class="dir-cat-card">
+                    <div class="dir-cat-title">
+                        <span>${escapeHtml(cat)}</span>
+                        <span style="font-size:0.75rem; color:var(--muted);">${items.length}</span>
+                    </div>
+                    ${rows}
+                </div>
+            `;
+        }).join("") || `<div class="empty-state">No hay fuentes con ese filtro de acceso.</div>`;
+
+        document.getElementById("dirCountLabel").textContent = `${selectedSources.size} de ${FUENTES_WORD.length} seleccionadas`;
+    }
+
+    function toggleSource(id) {
+        if (selectedSources.has(id)) selectedSources.delete(id);
+        else selectedSources.add(id);
+        document.getElementById("dirCountLabel").textContent = `${selectedSources.size} de ${FUENTES_WORD.length} seleccionadas`;
+    }
+
+    function toggleSeleccionFiltrados(marcar) {
+        getVisibleSources().forEach(f => {
+            if (marcar) selectedSources.add(f.id);
+            else selectedSources.delete(f.id);
+        });
+        renderDirectorio();
+    }
+
+    function abrirUrls(lista) {
+        const q = document.getElementById("queryInput").value.trim();
+        if (!q) { alert("Escribe primero el tema a consultar."); return; }
+        const enc = encodeURIComponent(q);
+        if (lista.length > 8 && !confirm(`Se abrirán ${lista.length} pestañas en tu navegador. ¿Continuar?`)) return;
+        lista.forEach(f => {
+            const url = f.searchUrl.replace("{q}", enc);
+            window.open(url, "_blank");
+        });
+    }
+
+    function buscarEnSeleccionadas() {
+        const lista = FUENTES_WORD.filter(f => selectedSources.has(f.id));
+        if (!lista.length) { alert("Marca al menos una fuente en el directorio."); return; }
+        abrirUrls(lista);
+    }
+
+    function buscarEnTodos() {
+        abrirUrls(FUENTES_WORD);
+    }
+
+    function normalizeText(str) {
+        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "").slice(0, 70);
+    }
+    function normalizeSearch(str) {
+        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    }
+    function normalizeDoi(doi) {
+        if (!doi) return "";
+        return doi.toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "").trim();
+    }
+    function getFirstAuthorSurname(authorsStr) {
+        if (!authorsStr) return "";
+        const first = authorsStr.split(",")[0].trim();
+        const parts = first.split(" ");
+        return parts[parts.length - 1] || first;
+    }
+
     function aplicarPresetReglaFecha() {
         const rule = document.getElementById("dateRule").value;
-        const fromEl = document.getElementById("yearFrom");
-        const toEl = document.getElementById("yearTo");
-        toEl.value = currentYear;
-        if (rule === "last_5") fromEl.value = currentYear - 5;
-        if (rule === "last_3") fromEl.value = currentYear - 3;
+        document.getElementById("yearTo").value = currentYear;
+        if (rule === "last_5") document.getElementById("yearFrom").value = currentYear - 5;
+        if (rule === "last_3") document.getElementById("yearFrom").value = currentYear - 3;
     }
 
     function clasificarAmbito(item) {
         const code = (item.countryCode || "").toUpperCase();
         const text = normalizeSearch(`${item.title} ${item.journal} ${item.country}`);
         const regKeywords = normalizeSearch(document.getElementById("regionalKeywords").value)
-            .split(",")
-            .map(s => s.trim())
-            .filter(Boolean);
-
-        const isRegional = regKeywords.some(k => text.includes(k));
-        if (isRegional) return "regional";
-        if (code === "PE" || text.includes("peru") || text.includes("minsa") || text.includes("essalud") || text.includes("concytec")) {
-            return "nacional";
-        }
+            .split(",").map(s => s.trim()).filter(Boolean);
+        if (regKeywords.some(k => text.includes(k))) return "regional";
+        if (code === "PE" || text.includes("peru") || text.includes("minsa") || text.includes("essalud") || text.includes("concytec")) return "nacional";
         return "internacional";
     }
 
@@ -502,47 +797,35 @@
         const fromY = parseInt(document.getElementById("yearFrom").value, 10) || 1900;
         const toY = parseInt(document.getElementById("yearTo").value, 10) || currentYear;
         const rule = document.getElementById("dateRule").value;
-
         const minY = Math.min(fromY, toY);
         const maxY = Math.max(fromY, toY);
 
         if (!year) {
-            if (rule === "include_undated" || rule === "warn_only") {
-                return { cumple: true, alerta: true, motivo: "Sin año (revisar)" };
-            }
+            if (rule === "include_undated" || rule === "warn_only") return { cumple: true, alerta: true, motivo: "Sin año (revisar)" };
             return { cumple: false, alerta: true, motivo: "Sin año" };
         }
-
-        let effMin = minY;
-        let effMax = maxY;
+        let effMin = minY, effMax = maxY;
         if (rule === "last_5") { effMin = currentYear - 5; effMax = currentYear; }
         if (rule === "last_3") { effMin = currentYear - 3; effMax = currentYear; }
 
         const inRange = year >= effMin && year <= effMax;
-        if (rule === "warn_only") {
-            return { cumple: true, alerta: !inRange, motivo: inRange ? `Regla ${effMin}-${effMax}` : `Fuera de ${effMin}-${effMax}` };
-        }
+        if (rule === "warn_only") return { cumple: true, alerta: !inRange, motivo: inRange ? `Regla ${effMin}-${effMax}` : `Fuera de ${effMin}-${effMax}` };
         return { cumple: inRange, alerta: !inRange, motivo: inRange ? `Regla ${effMin}-${effMax}` : `Fuera de ${effMin}-${effMax}` };
     }
 
     function evaluarCriterio(item, query) {
         const qNorm = normalizeSearch(query);
         if (!qNorm) return { cumple: true, score: 100 };
-
         const haystack = normalizeSearch(`${item.title} ${item.authors} ${item.journal}`);
         const mode = document.getElementById("matchMode").value;
-
         if (mode === "exact_phrase") {
             const ok = haystack.includes(qNorm);
             return { cumple: ok, score: ok ? 100 : 0 };
         }
-
         const tokens = qNorm.split(/\s+/).filter(t => t.length >= 2);
         if (!tokens.length) return { cumple: true, score: 100 };
-
         const hits = tokens.filter(t => haystack.includes(t)).length;
         const pct = Math.round((hits / tokens.length) * 100);
-
         if (mode === "min_70") return { cumple: pct >= 70, score: pct };
         return { cumple: hits === tokens.length, score: pct };
     }
@@ -558,12 +841,7 @@
         });
         selectedIds.clear();
 
-        const [pmc, openalex, crossref] = await Promise.all([
-            fetchPMC(enc),
-            fetchOpenAlex(enc),
-            fetchCrossref(enc)
-        ]);
-
+        const [pmc, openalex, crossref] = await Promise.all([fetchPMC(enc), fetchOpenAlex(enc), fetchCrossref(enc)]);
         rawResults = { pmc, openalex, crossref };
         recalcularMatrizYRender();
     }
@@ -573,17 +851,10 @@
             const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&format=json&pageSize=20`);
             const data = await res.json();
             return (data.resultList.result || []).map(i => ({
-                source: "PubMed/PMC",
-                title: i.title || "Sin título",
-                authors: i.authorString || "Autores no listados",
-                year: parseInt(i.pubYear, 10) || null,
-                journal: i.journalTitle || "",
-                doi: normalizeDoi(i.doi),
+                source: "PubMed/PMC", title: i.title || "Sin título", authors: i.authorString || "Autores no listados",
+                year: parseInt(i.pubYear, 10) || null, journal: i.journalTitle || "", doi: normalizeDoi(i.doi),
                 url: i.doi ? `https://doi.org/${normalizeDoi(i.doi)}` : `https://europepmc.org/article/${i.source}/${i.id}`,
-                citations: parseInt(i.citedByCount, 10) || 0,
-                oa: i.isOpenAccess === "Y",
-                countryCode: "",
-                country: ""
+                citations: parseInt(i.citedByCount, 10) || 0, oa: i.isOpenAccess === "Y", countryCode: "", country: ""
             }));
         } catch { return []; }
     }
@@ -595,17 +866,11 @@
             return (data.results || []).map(i => {
                 const code = (i.authorships?.[0]?.countries?.[0] || "").toUpperCase();
                 return {
-                    source: "OpenAlex",
-                    title: i.title || "Sin título",
+                    source: "OpenAlex", title: i.title || "Sin título",
                     authors: (i.authorships || []).slice(0, 6).map(a => a.author.display_name).join(", "),
-                    year: i.publication_year || null,
-                    journal: i.primary_location?.source?.display_name || "",
-                    doi: normalizeDoi(i.doi),
-                    url: i.doi || i.id,
-                    citations: i.cited_by_count || 0,
-                    oa: Boolean(i.open_access?.is_oa),
-                    countryCode: code,
-                    country: countryNames[code] || code || ""
+                    year: i.publication_year || null, journal: i.primary_location?.source?.display_name || "",
+                    doi: normalizeDoi(i.doi), url: i.doi || i.id, citations: i.cited_by_count || 0,
+                    oa: Boolean(i.open_access?.is_oa), countryCode: code, country: countryNames[code] || code || ""
                 };
             });
         } catch { return []; }
@@ -616,17 +881,11 @@
             const res = await fetch(`https://api.crossref.org/works?query=${q}&rows=20`);
             const data = await res.json();
             return (data.message.items || []).map(i => ({
-                source: "CrossRef",
-                title: i.title ? i.title[0] : "Sin título",
+                source: "CrossRef", title: i.title ? i.title[0] : "Sin título",
                 authors: (i.author || []).slice(0, 6).map(a => `${a.family || ""} ${a.given || ""}`.trim()).join(", "),
-                year: i.published?.["date-parts"]?.[0]?.[0] || null,
-                journal: i["container-title"] ? i["container-title"][0] : "",
-                doi: normalizeDoi(i.DOI),
-                url: i.URL || (i.DOI ? `https://doi.org/${i.DOI}` : "#"),
-                citations: i["is-referenced-by-count"] || 0,
-                oa: false,
-                countryCode: "",
-                country: ""
+                year: i.published?.["date-parts"]?.[0]?.[0] || null, journal: i["container-title"] ? i["container-title"][0] : "",
+                doi: normalizeDoi(i.DOI), url: i.URL || (i.DOI ? `https://doi.org/${i.DOI}` : "#"),
+                citations: i["is-referenced-by-count"] || 0, oa: false, countryCode: "", country: ""
             }));
         } catch { return []; }
     }
@@ -634,65 +893,48 @@
     function recalcularMatrizYRender() {
         const map = new Map();
         const all = [...rawResults.pmc, ...rawResults.openalex, ...rawResults.crossref];
-
         all.forEach(item => {
             const key = item.doi || normalizeText(item.title);
             if (!key) return;
-
             if (map.has(key)) {
-                const existing = map.get(key);
-                if (!existing.sources.includes(item.source)) existing.sources.push(item.source);
-                existing.citations = Math.max(existing.citations, item.citations);
-                existing.oa = existing.oa || item.oa;
-                if (!existing.journal && item.journal) existing.journal = item.journal;
-                if (!existing.countryCode && item.countryCode) existing.countryCode = item.countryCode;
-                if (!existing.country && item.country) existing.country = item.country;
-                if (!existing.doi && item.doi) existing.doi = item.doi;
-                if (!existing.year && item.year) existing.year = item.year;
+                const ex = map.get(key);
+                if (!ex.sources.includes(item.source)) ex.sources.push(item.source);
+                ex.citations = Math.max(ex.citations, item.citations);
+                ex.oa = ex.oa || item.oa;
+                if (!ex.journal && item.journal) ex.journal = item.journal;
+                if (!ex.countryCode && item.countryCode) ex.countryCode = item.countryCode;
+                if (!ex.country && item.country) ex.country = item.country;
+                if (!ex.doi && item.doi) ex.doi = item.doi;
+                if (!ex.year && item.year) ex.year = item.year;
             } else {
                 map.set(key, { id: key, ...item, sources: [item.source] });
             }
         });
 
         const scopeFilter = document.getElementById("scopeFilter").value;
-
         allUniqueList = Array.from(map.values()).map(item => {
             const evalQ = evaluarCriterio(item, lastQuery);
             const scope = clasificarAmbito(item);
             const dateEval = evaluarReglaFecha(item.year);
             const scopeOk = scopeFilter === "all" || scope === scopeFilter;
-            const cumpleTodo = evalQ.cumple && scopeOk && dateEval.cumple;
-            return {
-                ...item,
-                scope,
-                matchScore: evalQ.score,
-                dateEval,
-                cumpleTodo
-            };
+            return { ...item, scope, matchScore: evalQ.score, dateEval, cumpleTodo: evalQ.cumple && scopeOk && dateEval.cumple };
         });
 
         unifiedList = allUniqueList.filter(i => i.cumpleTodo);
-
         if (document.getElementById("autoSelectMatches")?.checked) {
             selectedIds = new Set(unifiedList.map(i => i.id));
         }
 
-        const ruleText = `${document.getElementById("yearFrom").value}–${document.getElementById("yearTo").value}`;
         document.getElementById("statTotal").textContent = `Únicos totales: ${allUniqueList.length}`;
         document.getElementById("statCriteria").textContent = `Cumplen todo: ${unifiedList.length}`;
-        document.getElementById("statRule").textContent = `Regla fecha: ${ruleText}`;
+        document.getElementById("statRule").textContent = `Regla fecha: ${document.getElementById("yearFrom").value}–${document.getElementById("yearTo").value}`;
         renderizarTodo();
     }
 
     function aplicarFiltros(lista) {
         const onlyOA = document.getElementById("onlyOA").checked;
         const sortOrder = document.getElementById("sortOrder").value;
-
-        let filtrada = lista.filter(i => {
-            if (onlyOA && !i.oa) return false;
-            return true;
-        });
-
+        let filtrada = lista.filter(i => !(onlyOA && !i.oa));
         if (sortOrder === "relevance") filtrada.sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0) || b.citations - a.citations);
         if (sortOrder === "citations") filtrada.sort((a, b) => b.citations - a.citations);
         if (sortOrder === "newest") filtrada.sort((a, b) => (b.year || 0) - (a.year || 0));
@@ -744,7 +986,7 @@
 
         document.getElementById("panelUnified").innerHTML = u.length
             ? u.map(i => crearTarjetaHTML(i, true)).join("")
-            : `<div class="empty-state">Ningún estudio cumple el criterio, ámbito y regla de fecha actuales. Ajusta el rango de años o cambia el ámbito a <strong>Todos</strong>.</div>`;
+            : `<div class="empty-state">Ningún estudio cumple el criterio, ámbito y regla de fecha actuales.</div>`;
         document.getElementById("panelPmc").innerHTML = pmc.length ? pmc.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
         document.getElementById("panelOpenAlex").innerHTML = oa.length ? oa.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
         document.getElementById("panelCrossref").innerHTML = cr.length ? cr.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
@@ -765,26 +1007,13 @@
 
     function abrirConstructor() {
         const sel = unifiedList.filter(i => selectedIds.has(i.id));
-        if (!sel.length) {
-            alert("No hay antecedentes seleccionados en la Matriz Unificada. Ajusta el ámbito, regla de fecha o usa 'Ejemplo Juárez (2023)'.");
-            return;
-        }
-
+        if (!sel.length) { alert("No hay antecedentes seleccionados en la Matriz Unificada."); return; }
         draftAntecedentes = sel.map(i => ({
             ...i,
             pais: i.country || (i.scope === "nacional" ? "Perú" : i.scope === "regional" ? "Huánuco, Perú" : ""),
-            year: i.year || "",
-            primerAutor: getFirstAuthorSurname(i.authors),
-            tipoEstudio: "",
-            poblacion: "",
-            muestra: "",
-            instrumento: "",
-            prueba: "",
-            software: "",
-            resultados: "",
-            aporte: ""
+            year: i.year || "", primerAutor: getFirstAuthorSurname(i.authors),
+            tipoEstudio: "", poblacion: "", muestra: "", instrumento: "", prueba: "", software: "", resultados: "", aporte: ""
         }));
-
         document.getElementById("validationAlert").style.display = "none";
         renderizarFormularioAntecedentes();
         document.getElementById("builderModal").style.display = "flex";
@@ -794,23 +1023,16 @@
         draftAntecedentes = [{
             id: "juarez-2023",
             title: "Efectividad de una intervención educativa sobre lactancia materna exclusiva en el personal de salud en una unidad de primer nivel de atención",
-            authors: "Juárez M, et al.",
-            journal: "Revista de Atención Primaria",
-            doi: "",
-            url: "",
-            pais: "España",
-            year: 2023,
-            primerAutor: "Juárez",
+            authors: "Juárez M, et al.", journal: "Revista de Atención Primaria", doi: "", url: "",
+            pais: "España", year: 2023, primerAutor: "Juárez",
             tipoEstudio: "longitudinal, analítico, cuasi experimental",
-            poblacion: "113 profesionales de la salud",
-            muestra: "78 profesionales de la salud",
+            poblacion: "113 profesionales de la salud", muestra: "78 profesionales de la salud",
             instrumento: "un cuestionario previamente validado que evaluó conocimientos previos sobre lactancia materna",
             prueba: "coeficiente de correlación de Spearman para evaluar la relación entre el ………. y ……….. de enfermería",
             software: "SPSS versión 26 y Microsoft Excel",
-            resultados: "predominio que fueron los médicos familiares con un 56.33%, seguido de los auxiliares de enfermería general con 12.67%. Al realizar el comparativo entre los resultados globales encontrando que el nivel de conocimiento excelente cambio de un 1.40% a un 42.25%, el nivel bien pasó de un 5.6% a un 35.21%, el insuficiente de 36.6% a 12.6% y el muy insuficiente de 56.3% a un 9.85%.",
+            resultados: "predominio que fueron los médicos familiares con un 56.33%, seguido de los auxiliares de enfermería general con 12.67%.",
             aporte: "contraste de hipótesis específica número 3, de la variable lactancia materna exclusiva"
         }];
-
         objetivosHipotesisTexto = "HE3: Existe relación significativa entre el nivel de conocimiento y la lactancia materna exclusiva.";
         document.getElementById("objHypText").value = objetivosHipotesisTexto;
         document.getElementById("startRefNum").value = 16;
@@ -841,8 +1063,7 @@
     }
 
     function obtenerObjHyp() {
-        const manual = (document.getElementById("objHypText")?.value || "").trim();
-        return manual || objetivosHipotesisTexto;
+        return (document.getElementById("objHypText")?.value || "").trim() || objetivosHipotesisTexto;
     }
 
     function generarAporte(a) {
@@ -862,7 +1083,6 @@
         const startNum = parseInt(document.getElementById("startRefNum").value, 10) || 1;
         const refNum = startNum + idx;
         const cita = style === "vancouver" ? `${a.primerAutor || "Autor"} et al (${refNum})` : `${a.primerAutor || "Autor"} et al. (${a.year || "s.f."})`;
-
         const cuerpo = [
             `En ${a.pais || "[Lugar]"}, en el ${a.year || "[Año]"}, ${cita}, realizaron un estudio titulado “${a.title || "[Título]"}”`,
             `donde su tipo de estudio fue ${a.tipoEstudio || "[Tipo de estudio]"}, con una población de ${a.poblacion || "[Población]"} y una muestra de ${a.muestra || "[Muestra]"},`,
@@ -871,7 +1091,6 @@
             a.software ? `, además, para el procesamiento y análisis de datos se emplearon softwares estadísticos como ${a.software}` : "",
             `; donde se obtuvieron los resultados de ${a.resultados || "[Resultados]"}.`
         ].join(" ").replace(/\s+,/g, ",").replace(/\s+;/g, ";").replace(/\.\./g, ".");
-
         const aporte = generarAporte(a);
         return aporte ? `${cuerpo}\n${aporte}` : cuerpo;
     }
@@ -895,7 +1114,7 @@
                     Antecedente ${idx + 1} ${faltantes.length ? `<span style="color:#b91c1c; font-weight:600;">(Falta: ${faltantes.join(", ")})</span>` : ""}
                 </div>
                 <div class="form-grid">
-                    <div class="field"><label>Lugar (país/ciudad) *</label><input type="text" value="${escapeHtml(a.pais)}" oninput="updateField(${idx}, 'pais', this.value)"></div>
+                    <div class="field"><label>Lugar *</label><input type="text" value="${escapeHtml(a.pais)}" oninput="updateField(${idx}, 'pais', this.value)"></div>
                     <div class="field"><label>Año *</label><input type="number" value="${escapeHtml(a.year)}" oninput="updateField(${idx}, 'year', this.value)"></div>
                     <div class="field"><label>Autor principal *</label><input type="text" value="${escapeHtml(a.primerAutor)}" oninput="updateField(${idx}, 'primerAutor', this.value)"></div>
                     <div class="field"><label>Tipo de estudio *</label><input type="text" value="${escapeHtml(a.tipoEstudio)}" oninput="updateField(${idx}, 'tipoEstudio', this.value)"></div>
@@ -905,28 +1124,18 @@
                     <div class="field"><label>Prueba estadística *</label><input type="text" value="${escapeHtml(a.prueba)}" oninput="updateField(${idx}, 'prueba', this.value)"></div>
                     <div class="field"><label>Software (opcional)</label><input type="text" value="${escapeHtml(a.software)}" oninput="updateField(${idx}, 'software', this.value)"></div>
                 </div>
-                <div class="field" style="margin-bottom:8px;">
-                    <label>Título del estudio *</label>
-                    <input type="text" value="${escapeHtml(a.title)}" oninput="updateField(${idx}, 'title', this.value)">
-                </div>
-                <div class="field" style="margin-bottom:8px;">
-                    <label>Resultados del estudio *</label>
-                    <textarea rows="2" oninput="updateField(${idx}, 'resultados', this.value)">${escapeHtml(a.resultados)}</textarea>
-                </div>
-                <div class="field">
-                    <label>Enfoque de aporte (solo se usa si cargaste objetivos/hipótesis)</label>
-                    <input type="text" value="${escapeHtml(a.aporte)}" oninput="updateField(${idx}, 'aporte', this.value)">
-                </div>
+                <div class="field" style="margin-bottom:8px;"><label>Título *</label><input type="text" value="${escapeHtml(a.title)}" oninput="updateField(${idx}, 'title', this.value)"></div>
+                <div class="field" style="margin-bottom:8px;"><label>Resultados *</label><textarea rows="2" oninput="updateField(${idx}, 'resultados', this.value)">${escapeHtml(a.resultados)}</textarea></div>
+                <div class="field"><label>Enfoque de aporte (opcional)</label><input type="text" value="${escapeHtml(a.aporte)}" oninput="updateField(${idx}, 'aporte', this.value)"></div>
                 <div class="preview-box" id="preview-${idx}">${escapeHtml(generarParrafo(a, idx))}</div>
-            </div>
-        `;
+            </div>`;
         }).join("");
     }
 
     function updateField(idx, key, val) {
         draftAntecedentes[idx][key] = val;
-        const preview = document.getElementById(`preview-${idx}`);
-        if (preview) preview.textContent = generarParrafo(draftAntecedentes[idx], idx);
+        const el = document.getElementById(`preview-${idx}`);
+        if (el) el.textContent = generarParrafo(draftAntecedentes[idx], idx);
     }
 
     function actualizarVistasPrevias() {
@@ -946,7 +1155,6 @@
                 errores.push(`Antecedente ${idx + 1}: faltan ${faltantes.join(", ")}.`);
             } else if (card) card.classList.remove("missing");
         });
-
         const alertEl = document.getElementById("validationAlert");
         if (errores.length) {
             alertEl.innerHTML = `<strong>Completa los campos obligatorios antes de exportar:</strong><br>${errores.join("<br>")}`;
@@ -960,38 +1168,23 @@
         const styleLabel = style === "vancouver" ? "Vancouver" : "APA 7.ª edición";
 
         const bodyParagraphs = draftAntecedentes.map((a, idx) => generarParrafo(a, idx)
-            .split("\n")
-            .map(line => `<p style="text-align:justify; line-height:1.5; margin-bottom:10pt;">${escapeHtml(line)}</p>`)
-            .join("")).join("");
+            .split("\n").map(line => `<p style="text-align:justify; line-height:1.5; margin-bottom:10pt;">${escapeHtml(line)}</p>`).join("")).join("");
 
         const referenciasHTML = draftAntecedentes.map((a, idx) => {
             const doiText = a.doi ? (style === "vancouver" ? ` doi: ${escapeHtml(a.doi)}` : ` https://doi.org/${escapeHtml(a.doi)}`) : (a.url ? ` ${escapeHtml(a.url)}` : "");
-            if (style === "vancouver") {
-                return `<p style="margin-bottom:6pt; line-height:1.3;">${startNum + idx}. ${escapeHtml(a.authors || a.primerAutor)}. ${escapeHtml(a.title)}. ${escapeHtml(a.journal || "")}. ${escapeHtml(a.year)}.${doiText}</p>`;
-            }
+            if (style === "vancouver") return `<p style="margin-bottom:6pt; line-height:1.3;">${startNum + idx}. ${escapeHtml(a.authors || a.primerAutor)}. ${escapeHtml(a.title)}. ${escapeHtml(a.journal || "")}. ${escapeHtml(a.year)}.${doiText}</p>`;
             return `<p style="margin-bottom:6pt; line-height:1.5; padding-left:1.27cm; text-indent:-1.27cm;">${escapeHtml(a.authors || a.primerAutor)} (${escapeHtml(a.year)}). ${escapeHtml(a.title)}. <i>${escapeHtml(a.journal || "")}</i>.${doiText}</p>`;
         }).join("");
 
-        const docContent = `
-            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-            <head><meta charset='utf-8'><title>Antecedentes de Investigación</title></head>
-            <body style="font-family:'Times New Roman', serif; font-size:12pt; color:#000000;">
-                <h2 style="font-size:14pt; margin-bottom:12pt;">Antecedentes de la Investigación (${styleLabel})</h2>
-                ${bodyParagraphs}
-                <h2 style="font-size:14pt; margin-top:24pt; margin-bottom:12pt;">Referencias Bibliográficas</h2>
-                ${referenciasHTML}
-            </body>
-            </html>
-        `;
-
+        const docContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman', serif; font-size:12pt; color:#000;"><h2 style="font-size:14pt;">Antecedentes de la Investigación (${styleLabel})</h2>${bodyParagraphs}<h2 style="font-size:14pt; margin-top:24pt;">Referencias Bibliográficas</h2>${referenciasHTML}</body></html>`;
         const blob = new Blob(["\ufeff", docContent], { type: "application/msword" });
         const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `Antecedentes_${style}_${new Date().toISOString().slice(0, 10)}.doc`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Antecedentes_${style}_${new Date().toISOString().slice(0, 10)}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
         URL.revokeObjectURL(url);
     }
 
@@ -999,12 +1192,7 @@
         const sel = unifiedList.filter(i => selectedIds.has(i.id));
         const items = sel.length ? sel : unifiedList.slice(0, 10);
         if (!items.length) { alert("Primero realiza una búsqueda."); return; }
-
-        const ris = items.map(i => [
-            "TY  - JOUR", `TI  - ${i.title}`, `AU  - ${i.authors}`, `JO  - ${i.journal}`,
-            `PY  - ${i.year}`, i.doi ? `DO  - ${i.doi}` : "", `UR  - ${i.url}`, "ER  - "
-        ].filter(Boolean).join("\n")).join("\n\n");
-
+        const ris = items.map(i => ["TY  - JOUR", `TI  - ${i.title}`, `AU  - ${i.authors}`, `JO  - ${i.journal}`, `PY  - ${i.year}`, i.doi ? `DO  - ${i.doi}` : "", `UR  - ${i.url}`, "ER  - "].filter(Boolean).join("\n")).join("\n\n");
         const blob = new Blob([ris], { type: "application/x-research-info-systems;charset=utf-8;" });
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
@@ -1012,6 +1200,9 @@
         link.click();
         URL.revokeObjectURL(link.href);
     }
+
+    renderTabs();
+    renderDirectorio();
 </script>
 
 </body>
