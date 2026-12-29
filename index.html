@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SciMeta Pro | Antecedentes y Multiplataforma Científica</title>
+    <title>SciMeta Pro v5 | Ámbito, Regla de Fechas y Antecedentes</title>
     <style>
         :root {
             --primary: #2563eb;
             --success: #059669;
             --purple: #7c3aed;
+            --danger: #dc2626;
+            --amber: #d97706;
             --bg: #f1f5f9;
             --card: #ffffff;
             --text: #0f172a;
@@ -31,8 +33,8 @@
             padding: 20px;
             border-radius: 14px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-            max-width: 1450px;
-            margin: 0 auto 16px auto;
+            max-width: 1480px;
+            margin: 0 auto 14px auto;
         }
 
         h1 { margin: 0 0 4px 0; font-size: 1.5rem; text-align: center; }
@@ -41,25 +43,46 @@
         .search-bar {
             display: flex;
             gap: 10px;
-            max-width: 900px;
-            margin: 0 auto;
+            max-width: 1180px;
+            margin: 0 auto 12px auto;
+            flex-wrap: wrap;
         }
 
-        input[type="text"], textarea, select {
+        input[type="text"], input[type="number"], textarea, select {
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             border: 1px solid var(--border);
             border-radius: 8px;
             outline: none;
+            background: white;
         }
 
         .search-bar input[type="text"] {
             flex: 1;
+            min-width: 260px;
             padding: 12px 16px;
             font-size: 1rem;
             border: 2px solid var(--primary);
             border-radius: 10px;
         }
+
+        .date-rule-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            max-width: 1180px;
+            margin: 0 auto;
+            font-size: 0.84rem;
+        }
+
+        .date-rule-bar label { display: flex; align-items: center; gap: 5px; font-weight: 600; color: #334155; }
+        .date-rule-bar input[type="number"] { width: 82px; padding: 5px 8px; }
 
         .btn {
             background: #0f172a;
@@ -76,6 +99,7 @@
         .btn-primary { background: var(--primary); }
         .btn-success { background: var(--success); }
         .btn-purple { background: var(--purple); }
+        .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
 
         .toolbar {
             display: flex;
@@ -83,8 +107,8 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            max-width: 1450px;
-            margin: 0 auto 16px auto;
+            max-width: 1480px;
+            margin: 0 auto 14px auto;
             background: var(--card);
             padding: 12px 16px;
             border-radius: 12px;
@@ -92,10 +116,11 @@
             font-size: 0.85rem;
         }
 
-        .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+        .stats-bar { display: flex; gap: 8px; flex-wrap: wrap; font-weight: 600; }
         .stat-pill { background: #eff6ff; color: #1e40af; padding: 4px 10px; border-radius: 20px; }
-        .stat-pill.green { background: #ecfdf5; color: #065f46; }
         .stat-pill.purple { background: #f5f3ff; color: #5b21b6; }
+        .stat-pill.amber { background: #fef3c7; color: #92400e; }
+        .stat-pill.green { background: #ecfdf5; color: #065f46; }
 
         .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
@@ -103,7 +128,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
             gap: 16px;
-            max-width: 1450px;
+            max-width: 1480px;
             margin: 0 auto;
         }
 
@@ -113,7 +138,7 @@
             border-radius: 12px;
             display: flex;
             flex-direction: column;
-            height: 500px;
+            height: 520px;
             overflow: hidden;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         }
@@ -127,6 +152,7 @@
             align-items: center;
             font-weight: 600;
             font-size: 0.9rem;
+            gap: 8px;
         }
 
         .screen-body {
@@ -144,6 +170,7 @@
             margin-bottom: 10px;
         }
         .result-card.selected { border: 2px solid var(--purple); background: #faf5ff; }
+        .result-card.rule-warn { border-left: 4px solid var(--amber); }
 
         .result-title {
             color: var(--primary);
@@ -163,6 +190,12 @@
         .b-dup { background: #fef3c7; color: #92400e; }
         .b-oa { background: #d1fae5; color: #065f46; }
         .b-cite { background: #dbeafe; color: #1e40af; }
+        .b-match { background: #ede9fe; color: #5b21b6; }
+        .b-scope-int { background: #e0f2fe; color: #0369a1; }
+        .b-scope-nat { background: #dcfce7; color: #15803d; }
+        .b-scope-reg { background: #ffedd5; color: #c2410c; }
+        .b-rule-ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .b-rule-warn { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
         .card-actions {
             display: flex;
@@ -176,7 +209,6 @@
 
         .empty-state { text-align: center; color: var(--muted); padding: 35px 20px; font-size: 0.92rem; }
 
-        /* Modal Constructor de Antecedentes */
         .modal-bg {
             display: none;
             position: fixed;
@@ -191,7 +223,7 @@
         .modal {
             background: white;
             width: 100%;
-            max-width: 980px;
+            max-width: 1040px;
             border-radius: 14px;
             padding: 20px;
             max-height: 92vh;
@@ -206,28 +238,17 @@
             padding: 14px;
             margin-bottom: 14px;
         }
+        .ant-form-card.missing { border-color: var(--danger); background: #fef2f2; }
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
             gap: 10px;
             margin-bottom: 10px;
         }
 
-        .field label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #334155;
-            margin-bottom: 3px;
-        }
-
-        .field input, .field textarea {
-            width: 100%;
-            padding: 7px 10px;
-            font-size: 0.85rem;
-            background: white;
-        }
+        .field label { display: block; font-size: 0.75rem; font-weight: 700; color: #334155; margin-bottom: 3px; }
+        .field input, .field textarea, .field select { width: 100%; padding: 7px 10px; font-size: 0.85rem; }
 
         .preview-box {
             background: #fffbeb;
@@ -239,33 +260,76 @@
             margin-top: 8px;
             white-space: pre-wrap;
         }
+
+        .validation-alert {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            margin-bottom: 12px;
+        }
     </style>
 </head>
 <body>
 
 <div class="header">
     <h1>SciMeta Pro — Buscador Científico y Constructor de Antecedentes</h1>
-    <p class="subtitle">Cruce real por DOI (PubMed/PMC, OpenAlex, CrossRef), redacción guiada de antecedentes y exportación directa a Word (.doc) en Vancouver o APA 7.</p>
+    <p class="subtitle">Ámbito Internacional, Nacional y Regional · Rango de fechas con regla · Deduplicación por DOI · Exportación a Word (.doc) y .RIS.</p>
+
     <div class="search-bar">
         <input type="text" id="queryInput" placeholder="Ej: lactancia materna exclusiva, desarrollo infantil temprano, enfermería..." autofocus>
+        <select id="scopeFilter" title="Ámbito geográfico" onchange="recalcularMatrizYRender()">
+            <option value="all">Ámbito: Todos</option>
+            <option value="internacional">Internacional</option>
+            <option value="nacional">Nacional (Perú)</option>
+            <option value="regional">Regional (Huánuco / Macro-región)</option>
+        </select>
+        <select id="matchMode" title="Criterio de coincidencia en Matriz Unificada" onchange="recalcularMatrizYRender()">
+            <option value="all_words">Matriz: Todas las palabras</option>
+            <option value="exact_phrase">Matriz: Frase exacta</option>
+            <option value="min_70">Matriz: ≥70% coincidencia</option>
+        </select>
         <button class="btn btn-primary" onclick="iniciarBusqueda()">Analizar en vivo</button>
+    </div>
+
+    <div class="date-rule-bar">
+        <label>Desde: <input type="number" id="yearFrom" value="2021" min="1900" max="2030" onchange="recalcularMatrizYRender()"></label>
+        <label>Hasta: <input type="number" id="yearTo" value="2026" min="1900" max="2030" onchange="recalcularMatrizYRender()"></label>
+        <label>Regla de fecha:
+            <select id="dateRule" onchange="aplicarPresetReglaFecha(); recalcularMatrizYRender();">
+                <option value="strict_range">Estricto (rango + con año)</option>
+                <option value="include_undated">Rango (incluir sin año)</option>
+                <option value="last_5">Regla últimos 5 años</option>
+                <option value="last_3">Regla últimos 3 años</option>
+                <option value="warn_only">Solo alertar fuera de regla (no ocultar)</option>
+            </select>
+        </label>
+        <label>Palabras clave regionales:
+            <input type="text" id="regionalKeywords" value="huanuco, tingo maria, leoncio prado, castillo grande, amazonia, selva central" style="width:270px; padding:5px 8px;" onchange="recalcularMatrizYRender()">
+        </label>
     </div>
 </div>
 
 <div class="toolbar">
     <div class="stats-bar">
-        <span class="stat-pill" id="statTotal">Únicos: 0</span>
-        <span class="stat-pill purple" id="statSelected">Seleccionados: 0</span>
+        <span class="stat-pill amber" id="statCriteria">Cumplen todo: 0</span>
+        <span class="stat-pill" id="statTotal">Únicos totales: 0</span>
+        <span class="stat-pill green" id="statRule">Regla fecha: OK</span>
+        <span class="stat-pill purple" id="statSelected">Listos para Word: 0</span>
     </div>
     <div class="filters">
         <select id="sortOrder" onchange="renderizarTodo()">
-            <option value="default">Orden: Relevancia</option>
+            <option value="relevance">Orden: Mayor coincidencia</option>
             <option value="citations">Más citados</option>
             <option value="newest">Más recientes</option>
         </select>
         <label style="cursor:pointer;"><input type="checkbox" id="onlyOA" onchange="renderizarTodo()"> Open Access</label>
-        <label style="cursor:pointer;"><input type="checkbox" id="onlyLast5" onchange="renderizarTodo()"> Últimos 5 años</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="autoSelectMatches" checked onchange="recalcularMatrizYRender()"> Auto-marcar los que cumplen</label>
         <button class="btn btn-purple" onclick="abrirConstructor()">Construir Antecedentes (Word)</button>
+        <button class="btn" style="background:#334155;" onclick="abrirConstructorEjemplo()">Ejemplo Juárez (2023)</button>
         <button class="btn btn-success" onclick="exportarRIS()">.RIS (Zotero)</button>
     </div>
 </div>
@@ -273,11 +337,15 @@
 <div class="main-layout">
     <div class="screen-panel">
         <div class="screen-header">
-            <span>Matriz Unificada (Sin Duplicados)</span>
-            <span id="countUnified">0</span>
+            <span>Matriz Unificada (Solo Criterio + Ámbito + Regla)</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+                <button class="btn btn-outline" style="padding:3px 8px; font-size:0.75rem;" onclick="seleccionarTodosMatriz(true)">Marcar todos</button>
+                <button class="btn btn-outline" style="padding:3px 8px; font-size:0.75rem;" onclick="seleccionarTodosMatriz(false)">Limpiar</button>
+                <span id="countUnified">0</span>
+            </div>
         </div>
         <div class="screen-body" id="panelUnified">
-            <div class="empty-state">Busca un tema arriba, selecciona uno o más artículos con la casilla <strong>"Usar como antecedente"</strong> y pulsa <strong>"Construir Antecedentes (Word)"</strong>.</div>
+            <div class="empty-state">Configura el ámbito (Internacional/Nacional/Regional) y la regla de fechas, luego busca un tema.</div>
         </div>
     </div>
 
@@ -293,7 +361,7 @@
 
     <div class="screen-panel">
         <div class="screen-header">
-            <span>OpenAlex — Citas y País</span>
+            <span>OpenAlex — Citas, País y Ámbito</span>
             <span id="countOpenAlex">0</span>
         </div>
         <div class="screen-body" id="panelOpenAlex">
@@ -317,21 +385,32 @@
     <div class="modal">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
             <h2 style="margin:0; font-size:1.25rem;">Constructor de Antecedentes del Proyecto</h2>
-            <div style="display:flex; gap:8px; align-items:center;">
-                <label style="font-size:0.85rem; font-weight:600;">Estilo de cita:</label>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <label style="font-size:0.85rem; font-weight:600;">Estilo:</label>
                 <select id="citationStyle" onchange="actualizarVistasPrevias()" style="padding:6px 10px;">
                     <option value="vancouver">Vancouver (numérico)</option>
                     <option value="apa7">APA 7.ª edición</option>
                 </select>
                 <label style="font-size:0.85rem; font-weight:600;">N.° inicial Vancouver:</label>
-                <input type="number" id="startRefNum" value="1" min="1" style="width:65px; padding:6px;" onchange="actualizarVistasPrevias()">
+                <input type="number" id="startRefNum" value="16" min="1" style="width:70px; padding:6px;" onchange="actualizarVistasPrevias()">
             </div>
         </div>
 
-        <p style="font-size:0.85rem; color:#475569; margin:0 0 12px 0;">
-            Revisa o completa los datos metodológicos de cada artículo (los metadatos base ya se trajeron de la API). El párrafo se arma automáticamente con tu estructura y se exporta en un documento Word listo para pegar en tu tesis o proyecto.
-        </p>
+        <div class="ant-form-card" style="background:#eef2ff; border-color:#93c5fd;">
+            <div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">
+                Insumo opcional: Objetivos e Hipótesis de tu investigación
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px;">
+                <input type="file" id="objHypFile" accept=".txt,.md" onchange="cargarArchivoObjHyp(event)">
+                <button class="btn" style="background:#1d4ed8; padding:5px 10px; font-size:0.78rem;" onclick="limpiarObjHyp()">Limpiar objetivos/hipótesis</button>
+                <span style="font-size:0.78rem; color:#475569;">
+                    Si está vacío, <strong>no</strong> se redactará el párrafo de aporte del estudio.
+                </span>
+            </div>
+            <textarea id="objHypText" rows="3" placeholder="Opcional: pega o sube aquí tus objetivos e hipótesis (ej. HE3: Existe relación entre el nivel de conocimiento y lactancia materna exclusiva)." oninput="actualizarVistasPrevias()"></textarea>
+        </div>
 
+        <div class="validation-alert" id="validationAlert"></div>
         <div id="antecedentesList"></div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px; border-top:1px solid #e2e8f0; padding-top:14px;">
@@ -343,10 +422,13 @@
 
 <script>
     const currentYear = new Date().getFullYear();
+    let lastQuery = "";
     let rawResults = { pmc: [], openalex: [], crossref: [] };
+    let allUniqueList = [];
     let unifiedList = [];
     let selectedIds = new Set();
     let draftAntecedentes = [];
+    let objetivosHipotesisTexto = "";
 
     const countryNames = {
         ES: "España", PE: "Perú", MX: "México", CO: "Colombia", AR: "Argentina",
@@ -356,12 +438,19 @@
         JP: "Japón", CA: "Canadá", AU: "Australia", IN: "India", PT: "Portugal"
     };
 
+    document.getElementById("yearTo").value = currentYear;
+    document.getElementById("yearFrom").value = currentYear - 5;
+
     document.getElementById("queryInput").addEventListener("keypress", e => {
         if (e.key === "Enter") iniciarBusqueda();
     });
 
     function normalizeText(str) {
-        return (str || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 70);
+        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "").slice(0, 70);
+    }
+
+    function normalizeSearch(str) {
+        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
     }
 
     function normalizeDoi(doi) {
@@ -370,15 +459,98 @@
     }
 
     function getFirstAuthorSurname(authorsStr) {
-        if (!authorsStr) return "Autor";
+        if (!authorsStr) return "";
         const first = authorsStr.split(",")[0].trim();
         const parts = first.split(" ");
         return parts[parts.length - 1] || first;
     }
 
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function aplicarPresetReglaFecha() {
+        const rule = document.getElementById("dateRule").value;
+        const fromEl = document.getElementById("yearFrom");
+        const toEl = document.getElementById("yearTo");
+        toEl.value = currentYear;
+        if (rule === "last_5") fromEl.value = currentYear - 5;
+        if (rule === "last_3") fromEl.value = currentYear - 3;
+    }
+
+    function clasificarAmbito(item) {
+        const code = (item.countryCode || "").toUpperCase();
+        const text = normalizeSearch(`${item.title} ${item.journal} ${item.country}`);
+        const regKeywords = normalizeSearch(document.getElementById("regionalKeywords").value)
+            .split(",")
+            .map(s => s.trim())
+            .filter(Boolean);
+
+        const isRegional = regKeywords.some(k => text.includes(k));
+        if (isRegional) return "regional";
+        if (code === "PE" || text.includes("peru") || text.includes("minsa") || text.includes("essalud") || text.includes("concytec")) {
+            return "nacional";
+        }
+        return "internacional";
+    }
+
+    function evaluarReglaFecha(year) {
+        const fromY = parseInt(document.getElementById("yearFrom").value, 10) || 1900;
+        const toY = parseInt(document.getElementById("yearTo").value, 10) || currentYear;
+        const rule = document.getElementById("dateRule").value;
+
+        const minY = Math.min(fromY, toY);
+        const maxY = Math.max(fromY, toY);
+
+        if (!year) {
+            if (rule === "include_undated" || rule === "warn_only") {
+                return { cumple: true, alerta: true, motivo: "Sin año (revisar)" };
+            }
+            return { cumple: false, alerta: true, motivo: "Sin año" };
+        }
+
+        let effMin = minY;
+        let effMax = maxY;
+        if (rule === "last_5") { effMin = currentYear - 5; effMax = currentYear; }
+        if (rule === "last_3") { effMin = currentYear - 3; effMax = currentYear; }
+
+        const inRange = year >= effMin && year <= effMax;
+        if (rule === "warn_only") {
+            return { cumple: true, alerta: !inRange, motivo: inRange ? `Regla ${effMin}-${effMax}` : `Fuera de ${effMin}-${effMax}` };
+        }
+        return { cumple: inRange, alerta: !inRange, motivo: inRange ? `Regla ${effMin}-${effMax}` : `Fuera de ${effMin}-${effMax}` };
+    }
+
+    function evaluarCriterio(item, query) {
+        const qNorm = normalizeSearch(query);
+        if (!qNorm) return { cumple: true, score: 100 };
+
+        const haystack = normalizeSearch(`${item.title} ${item.authors} ${item.journal}`);
+        const mode = document.getElementById("matchMode").value;
+
+        if (mode === "exact_phrase") {
+            const ok = haystack.includes(qNorm);
+            return { cumple: ok, score: ok ? 100 : 0 };
+        }
+
+        const tokens = qNorm.split(/\s+/).filter(t => t.length >= 2);
+        if (!tokens.length) return { cumple: true, score: 100 };
+
+        const hits = tokens.filter(t => haystack.includes(t)).length;
+        const pct = Math.round((hits / tokens.length) * 100);
+
+        if (mode === "min_70") return { cumple: pct >= 70, score: pct };
+        return { cumple: hits === tokens.length, score: pct };
+    }
+
     async function iniciarBusqueda() {
         const q = document.getElementById("queryInput").value.trim();
         if (!q) { alert("Escribe un tema para investigar."); return; }
+        lastQuery = q;
         const enc = encodeURIComponent(q);
 
         ["panelUnified", "panelPmc", "panelOpenAlex", "panelCrossref"].forEach(id => {
@@ -393,48 +565,47 @@
         ]);
 
         rawResults = { pmc, openalex, crossref };
-        construirMatrizUnificada();
-        renderizarTodo();
+        recalcularMatrizYRender();
     }
 
     async function fetchPMC(q) {
         try {
-            const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&format=json&pageSize=15`);
+            const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&format=json&pageSize=20`);
             const data = await res.json();
             return (data.resultList.result || []).map(i => ({
                 source: "PubMed/PMC",
                 title: i.title || "Sin título",
                 authors: i.authorString || "Autores no listados",
-                year: parseInt(i.pubYear) || currentYear,
+                year: parseInt(i.pubYear, 10) || null,
                 journal: i.journalTitle || "",
                 doi: normalizeDoi(i.doi),
                 url: i.doi ? `https://doi.org/${normalizeDoi(i.doi)}` : `https://europepmc.org/article/${i.source}/${i.id}`,
-                citations: parseInt(i.citedByCount) || 0,
+                citations: parseInt(i.citedByCount, 10) || 0,
                 oa: i.isOpenAccess === "Y",
-                country: "",
-                abstract: i.abstractText || ""
+                countryCode: "",
+                country: ""
             }));
         } catch { return []; }
     }
 
     async function fetchOpenAlex(q) {
         try {
-            const res = await fetch(`https://api.openalex.org/works?search=${q}&per-page=15`);
+            const res = await fetch(`https://api.openalex.org/works?search=${q}&per-page=20`);
             const data = await res.json();
             return (data.results || []).map(i => {
-                const code = i.authorships?.[0]?.countries?.[0] || "";
+                const code = (i.authorships?.[0]?.countries?.[0] || "").toUpperCase();
                 return {
                     source: "OpenAlex",
                     title: i.title || "Sin título",
                     authors: (i.authorships || []).slice(0, 6).map(a => a.author.display_name).join(", "),
-                    year: i.publication_year || currentYear,
+                    year: i.publication_year || null,
                     journal: i.primary_location?.source?.display_name || "",
                     doi: normalizeDoi(i.doi),
                     url: i.doi || i.id,
                     citations: i.cited_by_count || 0,
                     oa: Boolean(i.open_access?.is_oa),
-                    country: countryNames[code] || code || "",
-                    abstract: ""
+                    countryCode: code,
+                    country: countryNames[code] || code || ""
                 };
             });
         } catch { return []; }
@@ -442,25 +613,25 @@
 
     async function fetchCrossref(q) {
         try {
-            const res = await fetch(`https://api.crossref.org/works?query=${q}&rows=15`);
+            const res = await fetch(`https://api.crossref.org/works?query=${q}&rows=20`);
             const data = await res.json();
             return (data.message.items || []).map(i => ({
                 source: "CrossRef",
                 title: i.title ? i.title[0] : "Sin título",
                 authors: (i.author || []).slice(0, 6).map(a => `${a.family || ""} ${a.given || ""}`.trim()).join(", "),
-                year: i.published?.["date-parts"]?.[0]?.[0] || currentYear,
+                year: i.published?.["date-parts"]?.[0]?.[0] || null,
                 journal: i["container-title"] ? i["container-title"][0] : "",
                 doi: normalizeDoi(i.DOI),
                 url: i.URL || (i.DOI ? `https://doi.org/${i.DOI}` : "#"),
                 citations: i["is-referenced-by-count"] || 0,
                 oa: false,
-                country: "",
-                abstract: ""
+                countryCode: "",
+                country: ""
             }));
         } catch { return []; }
     }
 
-    function construirMatrizUnificada() {
+    function recalcularMatrizYRender() {
         const map = new Map();
         const all = [...rawResults.pmc, ...rawResults.openalex, ...rawResults.crossref];
 
@@ -474,50 +645,86 @@
                 existing.citations = Math.max(existing.citations, item.citations);
                 existing.oa = existing.oa || item.oa;
                 if (!existing.journal && item.journal) existing.journal = item.journal;
+                if (!existing.countryCode && item.countryCode) existing.countryCode = item.countryCode;
                 if (!existing.country && item.country) existing.country = item.country;
                 if (!existing.doi && item.doi) existing.doi = item.doi;
-                if (!existing.abstract && item.abstract) existing.abstract = item.abstract;
+                if (!existing.year && item.year) existing.year = item.year;
             } else {
                 map.set(key, { id: key, ...item, sources: [item.source] });
             }
         });
 
-        unifiedList = Array.from(map.values());
-        document.getElementById("statTotal").textContent = `Únicos: ${unifiedList.length}`;
+        const scopeFilter = document.getElementById("scopeFilter").value;
+
+        allUniqueList = Array.from(map.values()).map(item => {
+            const evalQ = evaluarCriterio(item, lastQuery);
+            const scope = clasificarAmbito(item);
+            const dateEval = evaluarReglaFecha(item.year);
+            const scopeOk = scopeFilter === "all" || scope === scopeFilter;
+            const cumpleTodo = evalQ.cumple && scopeOk && dateEval.cumple;
+            return {
+                ...item,
+                scope,
+                matchScore: evalQ.score,
+                dateEval,
+                cumpleTodo
+            };
+        });
+
+        unifiedList = allUniqueList.filter(i => i.cumpleTodo);
+
+        if (document.getElementById("autoSelectMatches")?.checked) {
+            selectedIds = new Set(unifiedList.map(i => i.id));
+        }
+
+        const ruleText = `${document.getElementById("yearFrom").value}–${document.getElementById("yearTo").value}`;
+        document.getElementById("statTotal").textContent = `Únicos totales: ${allUniqueList.length}`;
+        document.getElementById("statCriteria").textContent = `Cumplen todo: ${unifiedList.length}`;
+        document.getElementById("statRule").textContent = `Regla fecha: ${ruleText}`;
+        renderizarTodo();
     }
 
     function aplicarFiltros(lista) {
         const onlyOA = document.getElementById("onlyOA").checked;
-        const onlyLast5 = document.getElementById("onlyLast5").checked;
         const sortOrder = document.getElementById("sortOrder").value;
 
         let filtrada = lista.filter(i => {
             if (onlyOA && !i.oa) return false;
-            if (onlyLast5 && i.year && i.year < currentYear - 5) return false;
             return true;
         });
 
+        if (sortOrder === "relevance") filtrada.sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0) || b.citations - a.citations);
         if (sortOrder === "citations") filtrada.sort((a, b) => b.citations - a.citations);
-        if (sortOrder === "newest") filtrada.sort((a, b) => b.year - a.year);
+        if (sortOrder === "newest") filtrada.sort((a, b) => (b.year || 0) - (a.year || 0));
         return filtrada;
+    }
+
+    function badgeAmbito(scope) {
+        if (scope === "nacional") return `<span class="badge b-scope-nat">Nacional (Perú)</span>`;
+        if (scope === "regional") return `<span class="badge b-scope-reg">Regional</span>`;
+        return `<span class="badge b-scope-int">Internacional</span>`;
     }
 
     function crearTarjetaHTML(i, esUnificado = false) {
         const isSel = selectedIds.has(i.id);
-        const sourcesBadges = (i.sources || [i.source]).map(s => `<span class="badge b-src">${s}</span>`).join("");
+        const scope = i.scope || clasificarAmbito(i);
+        const dateEval = i.dateEval || evaluarReglaFecha(i.year);
+        const sourcesBadges = (i.sources || [i.source]).map(s => `<span class="badge b-src">${escapeHtml(s)}</span>`).join("");
         const dupBadge = (i.sources && i.sources.length > 1) ? `<span class="badge b-dup">En ${i.sources.length} bases</span>` : "";
         const oaBadge = i.oa ? `<span class="badge b-oa">Open Access</span>` : "";
         const citeBadge = `<span class="badge b-cite">Citas: ${i.citations}</span>`;
+        const matchBadge = esUnificado ? `<span class="badge b-match">${i.matchScore}%</span>` : "";
+        const ruleBadge = `<span class="badge ${dateEval.alerta ? "b-rule-warn" : "b-rule-ok"}">${escapeHtml(dateEval.motivo)}</span>`;
 
         return `
-            <div class="result-card ${isSel ? "selected" : ""}">
-                <div class="badges">${sourcesBadges}${dupBadge}${oaBadge}${citeBadge}</div>
-                <a class="result-title" href="${i.url}" target="_blank">${i.title}</a>
-                <div class="result-meta">${i.authors} • ${i.year} • ${i.journal || "Sin revista"} ${i.country ? `• ${i.country}` : ""}</div>
+            <div class="result-card ${isSel ? "selected" : ""} ${dateEval.alerta ? "rule-warn" : ""}">
+                <div class="badges">${matchBadge}${badgeAmbito(scope)}${ruleBadge}${sourcesBadges}${dupBadge}${oaBadge}${citeBadge}</div>
+                <a class="result-title" href="${escapeHtml(i.url)}" target="_blank">${escapeHtml(i.title)}</a>
+                <div class="result-meta">${escapeHtml(i.authors)} • ${i.year || "s.f."} • ${escapeHtml(i.journal || "Sin revista")} ${i.country ? `• ${escapeHtml(i.country)}` : ""}</div>
                 ${esUnificado ? `
                 <div class="card-actions">
                     <label style="cursor:pointer; font-weight:600; color:#5b21b6;">
-                        <input type="checkbox" ${isSel ? "checked" : ""} onchange="toggleSelect('${i.id.replace(/'/g, "\\'")}')"> Usar como antecedente
+                        <input type="checkbox" ${isSel ? "checked" : ""} onchange="toggleSelect('${i.id.replace(/'/g, "\\'")}')"> Incluir en Word
                     </label>
                 </div>` : ""}
             </div>
@@ -535,11 +742,19 @@
         document.getElementById("countOpenAlex").textContent = oa.length;
         document.getElementById("countCrossref").textContent = cr.length;
 
-        document.getElementById("panelUnified").innerHTML = u.length ? u.map(i => crearTarjetaHTML(i, true)).join("") : `<div class="empty-state">Sin resultados con estos filtros.</div>`;
+        document.getElementById("panelUnified").innerHTML = u.length
+            ? u.map(i => crearTarjetaHTML(i, true)).join("")
+            : `<div class="empty-state">Ningún estudio cumple el criterio, ámbito y regla de fecha actuales. Ajusta el rango de años o cambia el ámbito a <strong>Todos</strong>.</div>`;
         document.getElementById("panelPmc").innerHTML = pmc.length ? pmc.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
         document.getElementById("panelOpenAlex").innerHTML = oa.length ? oa.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
         document.getElementById("panelCrossref").innerHTML = cr.length ? cr.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
-        document.getElementById("statSelected").textContent = `Seleccionados: ${selectedIds.size}`;
+        document.getElementById("statSelected").textContent = `Listos para Word: ${selectedIds.size}`;
+    }
+
+    function seleccionarTodosMatriz(marcar) {
+        if (marcar) unifiedList.forEach(i => selectedIds.add(i.id));
+        else selectedIds.clear();
+        renderizarTodo();
     }
 
     function toggleSelect(id) {
@@ -551,94 +766,167 @@
     function abrirConstructor() {
         const sel = unifiedList.filter(i => selectedIds.has(i.id));
         if (!sel.length) {
-            alert("Marca al menos un artículo con la casilla 'Usar como antecedente' en la Matriz Unificada.");
+            alert("No hay antecedentes seleccionados en la Matriz Unificada. Ajusta el ámbito, regla de fecha o usa 'Ejemplo Juárez (2023)'.");
             return;
         }
 
         draftAntecedentes = sel.map(i => ({
             ...i,
-            pais: i.country || "España",
+            pais: i.country || (i.scope === "nacional" ? "Perú" : i.scope === "regional" ? "Huánuco, Perú" : ""),
+            year: i.year || "",
             primerAutor: getFirstAuthorSurname(i.authors),
-            tipoEstudio: "cuantitativo, analítico, transversal",
-            muestra: "___ participantes de una población de ___",
-            instrumento: "un cuestionario previamente validado",
-            prueba: "el coeficiente de correlación de Spearman",
-            software: "SPSS versión 26 y Microsoft Excel",
-            resultados: "se evidenció una relación estadísticamente significativa entre las variables estudiadas (p < 0.05).",
-            aporte: "para el contraste de hipótesis específica número 1, de la variable principal."
+            tipoEstudio: "",
+            poblacion: "",
+            muestra: "",
+            instrumento: "",
+            prueba: "",
+            software: "",
+            resultados: "",
+            aporte: ""
         }));
 
+        document.getElementById("validationAlert").style.display = "none";
         renderizarFormularioAntecedentes();
         document.getElementById("builderModal").style.display = "flex";
     }
 
-    function cerrarConstructor() {
-        document.getElementById("builderModal").style.display = "none";
+    function abrirConstructorEjemplo() {
+        draftAntecedentes = [{
+            id: "juarez-2023",
+            title: "Efectividad de una intervención educativa sobre lactancia materna exclusiva en el personal de salud en una unidad de primer nivel de atención",
+            authors: "Juárez M, et al.",
+            journal: "Revista de Atención Primaria",
+            doi: "",
+            url: "",
+            pais: "España",
+            year: 2023,
+            primerAutor: "Juárez",
+            tipoEstudio: "longitudinal, analítico, cuasi experimental",
+            poblacion: "113 profesionales de la salud",
+            muestra: "78 profesionales de la salud",
+            instrumento: "un cuestionario previamente validado que evaluó conocimientos previos sobre lactancia materna",
+            prueba: "coeficiente de correlación de Spearman para evaluar la relación entre el ………. y ……….. de enfermería",
+            software: "SPSS versión 26 y Microsoft Excel",
+            resultados: "predominio que fueron los médicos familiares con un 56.33%, seguido de los auxiliares de enfermería general con 12.67%. Al realizar el comparativo entre los resultados globales encontrando que el nivel de conocimiento excelente cambio de un 1.40% a un 42.25%, el nivel bien pasó de un 5.6% a un 35.21%, el insuficiente de 36.6% a 12.6% y el muy insuficiente de 56.3% a un 9.85%.",
+            aporte: "contraste de hipótesis específica número 3, de la variable lactancia materna exclusiva"
+        }];
+
+        objetivosHipotesisTexto = "HE3: Existe relación significativa entre el nivel de conocimiento y la lactancia materna exclusiva.";
+        document.getElementById("objHypText").value = objetivosHipotesisTexto;
+        document.getElementById("startRefNum").value = 16;
+        document.getElementById("validationAlert").style.display = "none";
+        renderizarFormularioAntecedentes();
+        document.getElementById("builderModal").style.display = "flex";
+    }
+
+    function cerrarConstructor() { document.getElementById("builderModal").style.display = "none"; }
+
+    function cargarArchivoObjHyp(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            objetivosHipotesisTexto = String(e.target?.result || "").trim();
+            document.getElementById("objHypText").value = objetivosHipotesisTexto;
+            actualizarVistasPrevias();
+        };
+        reader.readAsText(file, "utf-8");
+    }
+
+    function limpiarObjHyp() {
+        objetivosHipotesisTexto = "";
+        document.getElementById("objHypText").value = "";
+        document.getElementById("objHypFile").value = "";
+        actualizarVistasPrevias();
+    }
+
+    function obtenerObjHyp() {
+        const manual = (document.getElementById("objHypText")?.value || "").trim();
+        return manual || objetivosHipotesisTexto;
+    }
+
+    function generarAporte(a) {
+        const base = obtenerObjHyp();
+        if (!base) return "";
+        const lineas = base.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const palabras = `${a.title} ${a.resultados}`.toLowerCase().split(/\W+/).filter(w => w.length >= 5);
+        const coincidencia = lineas.find(l => palabras.some(p => l.toLowerCase().includes(p))) || lineas[0];
+        const foco = (a.aporte || "").trim();
+        return foco
+            ? `Este estudio aportará en mi investigación como antecedente vinculado a "${coincidencia}", para ${foco}.`
+            : `Este estudio aportará en mi investigación como antecedente vinculado a "${coincidencia}".`;
     }
 
     function generarParrafo(a, idx) {
         const style = document.getElementById("citationStyle").value;
-        const startNum = parseInt(document.getElementById("startRefNum").value) || 1;
+        const startNum = parseInt(document.getElementById("startRefNum").value, 10) || 1;
         const refNum = startNum + idx;
+        const cita = style === "vancouver" ? `${a.primerAutor || "Autor"} et al (${refNum})` : `${a.primerAutor || "Autor"} et al. (${a.year || "s.f."})`;
 
-        const citaTexto = (style === "vancouver")
-            ? `${a.primerAutor} et al. (${refNum})`
-            : `${a.primerAutor} et al. (${a.year})`;
+        const cuerpo = [
+            `En ${a.pais || "[Lugar]"}, en el ${a.year || "[Año]"}, ${cita}, realizaron un estudio titulado “${a.title || "[Título]"}”`,
+            `donde su tipo de estudio fue ${a.tipoEstudio || "[Tipo de estudio]"}, con una población de ${a.poblacion || "[Población]"} y una muestra de ${a.muestra || "[Muestra]"},`,
+            `información que se recolectó a través de ${a.instrumento || "[Instrumento]"},`,
+            `con la prueba estadística de inferencia, principalmente ${a.prueba || "[Prueba estadística]"}`,
+            a.software ? `, además, para el procesamiento y análisis de datos se emplearon softwares estadísticos como ${a.software}` : "",
+            `; donde se obtuvieron los resultados de ${a.resultados || "[Resultados]"}.`
+        ].join(" ").replace(/\s+,/g, ",").replace(/\s+;/g, ";").replace(/\.\./g, ".");
 
-        return `En ${a.pais}, en el ${a.year}, ${citaTexto}, realizaron un estudio titulado “${a.title}” donde su tipo de estudio fue ${a.tipoEstudio}, con una muestra de ${a.muestra}, información que se recolectó a través de ${a.instrumento}, con la prueba estadística de inferencia, principalmente ${a.prueba}, además, para el procesamiento y análisis de datos se emplearon softwares estadísticos como ${a.software}; donde se obtuvieron los resultados de ${a.resultados}\nEste estudio aportará en mi investigación como antecedente ${a.aporte}`;
+        const aporte = generarAporte(a);
+        return aporte ? `${cuerpo}\n${aporte}` : cuerpo;
+    }
+
+    function obtenerCamposFaltantes(a) {
+        const obligatorios = [
+            ["pais", "Lugar"], ["year", "Año"], ["primerAutor", "Autor"], ["title", "Título"],
+            ["tipoEstudio", "Tipo de estudio"], ["poblacion", "Población"], ["muestra", "Muestra"],
+            ["instrumento", "Instrumento"], ["prueba", "Prueba estadística"], ["resultados", "Resultados"]
+        ];
+        return obligatorios.filter(([k]) => !String(a[k] || "").trim()).map(([, label]) => label);
     }
 
     function renderizarFormularioAntecedentes() {
         const container = document.getElementById("antecedentesList");
-        container.innerHTML = draftAntecedentes.map((a, idx) => `
-            <div class="ant-form-card">
-                <div style="font-weight:700; color:#1e40af; margin-bottom:8px;">Antecedente ${idx + 1}: ${a.title}</div>
+        container.innerHTML = draftAntecedentes.map((a, idx) => {
+            const faltantes = obtenerCamposFaltantes(a);
+            return `
+            <div class="ant-form-card ${faltantes.length ? "missing" : ""}" id="card-${idx}">
+                <div style="font-weight:700; color:#1e40af; margin-bottom:8px;">
+                    Antecedente ${idx + 1} ${faltantes.length ? `<span style="color:#b91c1c; font-weight:600;">(Falta: ${faltantes.join(", ")})</span>` : ""}
+                </div>
                 <div class="form-grid">
-                    <div class="field">
-                        <label>País</label>
-                        <input type="text" value="${a.pais}" oninput="updateField(${idx}, 'pais', this.value)">
-                    </div>
-                    <div class="field">
-                        <label>Apellido 1.er autor</label>
-                        <input type="text" value="${a.primerAutor}" oninput="updateField(${idx}, 'primerAutor', this.value)">
-                    </div>
-                    <div class="field">
-                        <label>Tipo de estudio</label>
-                        <input type="text" value="${a.tipoEstudio}" oninput="updateField(${idx}, 'tipoEstudio', this.value)">
-                    </div>
-                    <div class="field">
-                        <label>Muestra y población</label>
-                        <input type="text" value="${a.muestra}" oninput="updateField(${idx}, 'muestra', this.value)">
-                    </div>
-                    <div class="field">
-                        <label>Instrumento de recolección</label>
-                        <input type="text" value="${a.instrumento}" oninput="updateField(${idx}, 'instrumento', this.value)">
-                    </div>
-                    <div class="field">
-                        <label>Prueba estadística</label>
-                        <input type="text" value="${a.prueba}" oninput="updateField(${idx}, 'prueba', this.value)">
-                    </div>
-                    <div class="field">
-                        <label>Software estadístico</label>
-                        <input type="text" value="${a.software}" oninput="updateField(${idx}, 'software', this.value)">
-                    </div>
+                    <div class="field"><label>Lugar (país/ciudad) *</label><input type="text" value="${escapeHtml(a.pais)}" oninput="updateField(${idx}, 'pais', this.value)"></div>
+                    <div class="field"><label>Año *</label><input type="number" value="${escapeHtml(a.year)}" oninput="updateField(${idx}, 'year', this.value)"></div>
+                    <div class="field"><label>Autor principal *</label><input type="text" value="${escapeHtml(a.primerAutor)}" oninput="updateField(${idx}, 'primerAutor', this.value)"></div>
+                    <div class="field"><label>Tipo de estudio *</label><input type="text" value="${escapeHtml(a.tipoEstudio)}" oninput="updateField(${idx}, 'tipoEstudio', this.value)"></div>
+                    <div class="field"><label>Población *</label><input type="text" value="${escapeHtml(a.poblacion)}" oninput="updateField(${idx}, 'poblacion', this.value)"></div>
+                    <div class="field"><label>Muestra *</label><input type="text" value="${escapeHtml(a.muestra)}" oninput="updateField(${idx}, 'muestra', this.value)"></div>
+                    <div class="field"><label>Instrumento *</label><input type="text" value="${escapeHtml(a.instrumento)}" oninput="updateField(${idx}, 'instrumento', this.value)"></div>
+                    <div class="field"><label>Prueba estadística *</label><input type="text" value="${escapeHtml(a.prueba)}" oninput="updateField(${idx}, 'prueba', this.value)"></div>
+                    <div class="field"><label>Software (opcional)</label><input type="text" value="${escapeHtml(a.software)}" oninput="updateField(${idx}, 'software', this.value)"></div>
                 </div>
                 <div class="field" style="margin-bottom:8px;">
-                    <label>Resultados principales (porcentajes, p-valor, predominio, etc.)</label>
-                    <textarea rows="2" oninput="updateField(${idx}, 'resultados', this.value)">${a.resultados}</textarea>
+                    <label>Título del estudio *</label>
+                    <input type="text" value="${escapeHtml(a.title)}" oninput="updateField(${idx}, 'title', this.value)">
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                    <label>Resultados del estudio *</label>
+                    <textarea rows="2" oninput="updateField(${idx}, 'resultados', this.value)">${escapeHtml(a.resultados)}</textarea>
                 </div>
                 <div class="field">
-                    <label>Aporte a tu investigación (ej: contraste de hipótesis específica N.° 3...)</label>
-                    <input type="text" value="${a.aporte}" oninput="updateField(${idx}, 'aporte', this.value)">
+                    <label>Enfoque de aporte (solo se usa si cargaste objetivos/hipótesis)</label>
+                    <input type="text" value="${escapeHtml(a.aporte)}" oninput="updateField(${idx}, 'aporte', this.value)">
                 </div>
-                <div class="preview-box" id="preview-${idx}">${generarParrafo(a, idx)}</div>
+                <div class="preview-box" id="preview-${idx}">${escapeHtml(generarParrafo(a, idx))}</div>
             </div>
-        `).join("");
+        `;
+        }).join("");
     }
 
     function updateField(idx, key, val) {
         draftAntecedentes[idx][key] = val;
-        document.getElementById(`preview-${idx}`).textContent = generarParrafo(draftAntecedentes[idx], idx);
+        const preview = document.getElementById(`preview-${idx}`);
+        if (preview) preview.textContent = generarParrafo(draftAntecedentes[idx], idx);
     }
 
     function actualizarVistasPrevias() {
@@ -649,22 +937,39 @@
     }
 
     function exportarWord() {
+        const errores = [];
+        draftAntecedentes.forEach((a, idx) => {
+            const faltantes = obtenerCamposFaltantes(a);
+            const card = document.getElementById(`card-${idx}`);
+            if (faltantes.length) {
+                if (card) card.classList.add("missing");
+                errores.push(`Antecedente ${idx + 1}: faltan ${faltantes.join(", ")}.`);
+            } else if (card) card.classList.remove("missing");
+        });
+
+        const alertEl = document.getElementById("validationAlert");
+        if (errores.length) {
+            alertEl.innerHTML = `<strong>Completa los campos obligatorios antes de exportar:</strong><br>${errores.join("<br>")}`;
+            alertEl.style.display = "block";
+            return;
+        }
+        alertEl.style.display = "none";
+
         const style = document.getElementById("citationStyle").value;
-        const startNum = parseInt(document.getElementById("startRefNum").value) || 1;
+        const startNum = parseInt(document.getElementById("startRefNum").value, 10) || 1;
         const styleLabel = style === "vancouver" ? "Vancouver" : "APA 7.ª edición";
 
-        const bodyParagraphs = draftAntecedentes.map((a, idx) => {
-            const p = generarParrafo(a, idx).split("\n").map(line => `<p style="text-align:justify; line-height:1.5; margin-bottom:10pt;">${line}</p>`).join("");
-            return p;
-        }).join("");
+        const bodyParagraphs = draftAntecedentes.map((a, idx) => generarParrafo(a, idx)
+            .split("\n")
+            .map(line => `<p style="text-align:justify; line-height:1.5; margin-bottom:10pt;">${escapeHtml(line)}</p>`)
+            .join("")).join("");
 
         const referenciasHTML = draftAntecedentes.map((a, idx) => {
-            const doiText = a.doi ? (style === "vancouver" ? ` doi: ${a.doi}` : ` https://doi.org/${a.doi}`) : ` ${a.url}`;
+            const doiText = a.doi ? (style === "vancouver" ? ` doi: ${escapeHtml(a.doi)}` : ` https://doi.org/${escapeHtml(a.doi)}`) : (a.url ? ` ${escapeHtml(a.url)}` : "");
             if (style === "vancouver") {
-                return `<p style="margin-bottom:6pt; line-height:1.3;">${startNum + idx}. ${a.authors}. ${a.title}. ${a.journal}. ${a.year}.${doiText}</p>`;
-            } else {
-                return `<p style="margin-bottom:6pt; line-height:1.5; padding-left:1.27cm; text-indent:-1.27cm;">${a.authors} (${a.year}). ${a.title}. <i>${a.journal}</i>.${doiText}</p>`;
+                return `<p style="margin-bottom:6pt; line-height:1.3;">${startNum + idx}. ${escapeHtml(a.authors || a.primerAutor)}. ${escapeHtml(a.title)}. ${escapeHtml(a.journal || "")}. ${escapeHtml(a.year)}.${doiText}</p>`;
             }
+            return `<p style="margin-bottom:6pt; line-height:1.5; padding-left:1.27cm; text-indent:-1.27cm;">${escapeHtml(a.authors || a.primerAutor)} (${escapeHtml(a.year)}). ${escapeHtml(a.title)}. <i>${escapeHtml(a.journal || "")}</i>.${doiText}</p>`;
         }).join("");
 
         const docContent = `
@@ -679,14 +984,15 @@
             </html>
         `;
 
-        const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+        const blob = new Blob(["\ufeff", docContent], { type: "application/msword" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `Antecedentes_${style}_${new Date().toISOString().slice(0,10)}.doc`;
+        link.download = `Antecedentes_${style}_${new Date().toISOString().slice(0, 10)}.doc`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        URL.revokeObjectURL(url);
     }
 
     function exportarRIS() {
@@ -702,8 +1008,9 @@
         const blob = new Blob([ris], { type: "application/x-research-info-systems;charset=utf-8;" });
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = `referencias_scimeta_${new Date().toISOString().slice(0,10)}.ris`;
+        link.download = `referencias_scimeta_${new Date().toISOString().slice(0, 10)}.ris`;
         link.click();
+        URL.revokeObjectURL(link.href);
     }
 </script>
 
