@@ -3,274 +3,380 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi-Buscador Académico y Web</title>
+    <title>Multi-Buscador con Pantallas Integradas</title>
     <style>
         :root {
             --primary: #2563eb;
-            --primary-hover: #1d4ed8;
             --bg: #f1f5f9;
             --card: #ffffff;
-            --text: #1e293b;
+            --text: #0f172a;
             --muted: #64748b;
+            --border: #cbd5e1;
         }
+
+        * { box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background-color: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
+            padding: 15px;
         }
 
-        .container {
+        /* Cabecera fija con buscador */
+        .header {
             background: var(--card);
-            width: 100%;
-            max-width: 800px;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            margin-top: 20px;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            max-width: 1400px;
+            margin: 0 auto 20px auto;
         }
 
         h1 {
-            margin: 0 0 8px 0;
-            font-size: 1.6rem;
+            margin: 0 0 5px 0;
+            font-size: 1.5rem;
             text-align: center;
-            color: #0f172a;
         }
 
-        p.subtitle {
+        .subtitle {
             text-align: center;
             color: var(--muted);
-            margin: 0 0 25px 0;
-            font-size: 0.95rem;
+            margin: 0 0 15px 0;
+            font-size: 0.9rem;
         }
 
-        /* Caja del buscador único */
-        .search-box {
+        .search-bar {
             display: flex;
             gap: 10px;
-            margin-bottom: 20px;
+            max-width: 850px;
+            margin: 0 auto 15px auto;
         }
 
         input[type="text"] {
             flex: 1;
-            padding: 14px 18px;
+            padding: 12px 16px;
             font-size: 1rem;
-            border: 2px solid #cbd5e1;
+            border: 2px solid var(--primary);
             border-radius: 10px;
             outline: none;
-            transition: border-color 0.2s;
         }
 
-        input[type="text"]:focus {
-            border-color: var(--primary);
-        }
-
-        .btn-all {
-            background-color: #0f172a;
+        .btn-search {
+            background: #0f172a;
             color: white;
             border: none;
-            padding: 0 20px;
+            padding: 0 24px;
             border-radius: 10px;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s;
-            white-space: nowrap;
+            font-size: 0.95rem;
         }
 
-        .btn-all:hover {
-            background-color: #334155;
-        }
+        .btn-search:hover { background: #1e293b; }
 
-        /* Cuadrícula de plataformas */
-        .section-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--muted);
-            margin: 20px 0 10px 0;
-            font-weight: 700;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 12px;
+            font-size: 0.85rem;
+            color: var(--text);
         }
 
-        .engine-btn {
+        .chip {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 20px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 12px 15px;
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            color: var(--text);
-            font-weight: 600;
-            font-size: 0.9rem;
+            gap: 6px;
             cursor: pointer;
-            transition: all 0.2s;
-            text-decoration: none;
         }
 
-        .engine-btn:hover {
-            background-color: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        /* Cuadrícula de pantallas */
+        .screens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 16px;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
-        /* Opción para marcar cuáles abrir en lote */
-        .engine-card {
+        .screen-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            height: 480px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
 
-        .checkbox-label {
+        .screen-header {
+            background: #0f172a;
+            color: white;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .screen-badge {
+            font-size: 0.7rem;
+            background: #2563eb;
+            padding: 2px 7px;
+            border-radius: 10px;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+
+        .btn-external {
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .btn-external:hover { text-decoration: underline; }
+
+        .screen-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            background: #f8fafc;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        /* Tarjetas de resultados en vivo (APIs) */
+        .result-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .result-item a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .result-item a:hover { text-decoration: underline; }
+
+        .result-meta {
             font-size: 0.78rem;
             color: var(--muted);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-            justify-content: center;
+            margin-bottom: 5px;
         }
 
-        .notice {
-            margin-top: 25px;
-            padding: 12px;
-            background: #eff6ff;
-            border-left: 4px solid var(--primary);
-            border-radius: 6px;
+        .result-snippet {
             font-size: 0.85rem;
-            color: #1e40af;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 20px;
+            font-size: 0.95rem;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Multi-Buscador Unificado</h1>
-    <p class="subtitle">Escribe el tema una sola vez y consulta en múltiples plataformas al instante.</p>
+<div class="header">
+    <h1>Multi-Buscador en Pantallas Simultáneas</h1>
+    <p class="subtitle">Escribe el tema una sola vez y visualiza los resultados de cada plataforma en su propia pantalla.</p>
 
-    <div class="search-box">
+    <div class="search-bar">
         <input type="text" id="queryInput" placeholder="Ej: desarrollo infantil temprano, enfermería, hipertensión..." autofocus>
-        <button class="btn-all" onclick="buscarSeleccionadas()">Buscar en marcadas</button>
+        <button class="btn-search" onclick="ejecutarBusqueda()">Buscar en pantallas</button>
     </div>
 
-    <div class="section-title">Bases Académicas y Salud</div>
-    <div class="grid" id="academicGrid"></div>
+    <div class="controls" id="checkboxContainer"></div>
+</div>
 
-    <div class="section-title">Buscadores Generales y Multimedia</div>
-    <div class="grid" id="generalGrid"></div>
-
-    <div class="notice">
-        <strong>Nota:</strong> Si usas el botón <em>"Buscar en marcadas"</em>, asegúrate de permitir las <strong>ventanas emergentes (pop-ups)</strong> en tu navegador para este archivo/sitio.
+<div class="screens-grid" id="screensGrid">
+    <div class="empty-state" style="grid-column: 1 / -1;">
+        Escribe un tema arriba y presiona <strong>"Buscar en pantallas"</strong> (o la tecla Enter) para dividir los resultados aquí mismo.
     </div>
 </div>
 
 <script>
-    // 1. Aquí puedes agregar, editar o quitar las páginas que desees.
-    // Usa {query} en la URL donde debe ir el texto buscado.
+    // Configuración de plataformas:
+    // tipo: 'api' (carga resultados reales 100% dentro de la pantalla sin bloqueos)
+    // tipo: 'iframe' (carga la página web incrustada; si el sitio bloquea iframes, usa el enlace "Abrir fuera")
     const plataformas = [
-        // Académicas y Salud
-        { nombre: "Google Académico", url: "https://scholar.google.com/scholar?q={query}", categoria: "academic", defaultChecked: true },
-        { nombre: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/?term={query}", categoria: "academic", defaultChecked: true },
-        { nombre: "SciELO", url: "https://search.scielo.org/?q={query}&lang=es", categoria: "academic", defaultChecked: false },
-        { nombre: "Redalyc", url: "https://www.redalyc.org/busquedaArticuloFiltros.oa?q={query}", categoria: "academic", defaultChecked: false },
-        { nombre: "Dialnet", url: "https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO={query}", categoria: "academic", defaultChecked: false },
-        { nombre: "Alicia (CONCYTEC)", url: "https://alicia.concytec.gob.pe/vufind/Search/Results?lookfor={query}", categoria: "academic", defaultChecked: true },
-        
-        // Generales y Multimedia
-        { nombre: "Google", url: "https://www.google.com/search?q={query}", categoria: "general", defaultChecked: false },
-        { nombre: "YouTube", url: "https://www.youtube.com/results?search_query={query}", categoria: "general", defaultChecked: false },
-        { nombre: "Wikipedia (ES)", url: "https://es.wikipedia.org/w/index.php?search={query}", categoria: "general", defaultChecked: false },
-        { nombre: "Google (Solo PDF)", url: "https://www.google.com/search?q={query}+filetype:pdf", categoria: "general", defaultChecked: false }
+        { id: "pubmed_api", nombre: "PubMed / Europe PMC", tipo: "api", defaultChecked: true, badge: "En vivo" },
+        { id: "openalex", nombre: "OpenAlex (Artículos)", tipo: "api", defaultChecked: true, badge: "En vivo" },
+        { id: "wikipedia", nombre: "Wikipedia (ES)", tipo: "api", defaultChecked: true, badge: "En vivo" },
+        { id: "crossref", nombre: "CrossRef (DOIs)", tipo: "api", defaultChecked: false, badge: "En vivo" },
+        { id: "scielo", nombre: "SciELO", tipo: "iframe", url: "https://search.scielo.org/?q={query}&lang=es", defaultChecked: true, badge: "Web" },
+        { id: "alicia", nombre: "Alicia (CONCYTEC)", tipo: "iframe", url: "https://alicia.concytec.gob.pe/vufind/Search/Results?lookfor={query}", defaultChecked: false, badge: "Web" },
+        { id: "dialnet", nombre: "Dialnet", tipo: "iframe", url: "https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO={query}", defaultChecked: false, badge: "Web" },
+        { id: "scholar", nombre: "Google Académico", tipo: "iframe", url: "https://scholar.google.com/scholar?q={query}", defaultChecked: false, badge: "Web" }
     ];
 
-    // 2. Generar los botones dinámicamente en la interfaz
-    function renderizarBotones() {
-        const academicGrid = document.getElementById("academicGrid");
-        const generalGrid = document.getElementById("generalGrid");
+    // Generar selectores superiores
+    const container = document.getElementById("checkboxContainer");
+    plataformas.forEach(p => {
+        const label = document.createElement("label");
+        label.className = "chip";
+        label.innerHTML = `<input type="checkbox" value="${p.id}" ${p.defaultChecked ? "checked" : ""}> ${p.nombre}`;
+        container.appendChild(label);
+    });
 
-        plataformas.forEach((p, index) => {
-            const card = document.createElement("div");
-            card.className = "engine-card";
+    // Permitir Enter en el input
+    document.getElementById("queryInput").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") ejecutarBusqueda();
+    });
 
-            const btn = document.createElement("button");
-            btn.className = "engine-btn";
-            btn.textContent = p.nombre;
-            btn.onclick = () => buscarEnUna(p.url);
-
-            const label = document.createElement("label");
-            label.className = "checkbox-label";
-            label.innerHTML = `<input type="checkbox" class="engine-check" data-index="${index}" ${p.defaultChecked ? "checked" : ""}> Incluir en lote`;
-
-            card.appendChild(btn);
-            card.appendChild(label);
-
-            if (p.categoria === "academic") {
-                academicGrid.appendChild(card);
-            } else {
-                generalGrid.appendChild(card);
-            }
-        });
-    }
-
-    // 3. Obtener el texto limpio y codificado para URL
-    function obtenerConsulta() {
-        const input = document.getElementById("queryInput").value.trim();
-        if (!input) {
-            alert("Por favor, escribe primero el tema que deseas consultar.");
-            document.getElementById("queryInput").focus();
-            return null;
+    function ejecutarBusqueda() {
+        const rawQuery = document.getElementById("queryInput").value.trim();
+        if (!rawQuery) {
+            alert("Por favor escribe un tema para buscar.");
+            return;
         }
-        return encodeURIComponent(input);
-    }
+        const query = encodeURIComponent(rawQuery);
+        const grid = document.getElementById("screensGrid");
+        grid.innerHTML = "";
 
-    // 4. Abrir una sola página
-    function buscarEnUna(urlTemplate) {
-        const query = obtenerConsulta();
-        if (!query) return;
-        const finalUrl = urlTemplate.replace("{query}", query);
-        window.open(finalUrl, "_blank");
-    }
+        const seleccionadas = Array.from(document.querySelectorAll("#checkboxContainer input:checked")).map(cb => cb.value);
 
-    // 5. Abrir todas las páginas marcadas con checkbox
-    function buscarSeleccionadas() {
-        const query = obtenerConsulta();
-        if (!query) return;
-
-        const checkboxes = document.querySelectorAll(".engine-check:checked");
-        if (checkboxes.length === 0) {
-            alert("Marca al menos una casilla 'Incluir en lote' para buscar en varias páginas.");
+        if (seleccionadas.length === 0) {
+            grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Marca al menos una plataforma arriba para mostrar su pantalla.</div>`;
             return;
         }
 
-        checkboxes.forEach(cb => {
-            const idx = cb.getAttribute("data-index");
-            const finalUrl = plataformas[idx].url.replace("{query}", query);
-            window.open(finalUrl, "_blank");
+        seleccionadas.forEach(id => {
+            const p = plataformas.find(item => item.id === id);
+            crearPantalla(p, rawQuery, query, grid);
         });
     }
 
-    // Permitir presionar "Enter" en el buscador para lanzar las marcadas
-    document.getElementById("queryInput").addEventListener("keypress", function(e) {
-        if (e.key === "Enter") {
-            buscarSeleccionadas();
-        }
-    });
+    function crearPantalla(p, rawQuery, encodedQuery, grid) {
+        const panel = document.createElement("div");
+        panel.className = "screen-panel";
 
-    // Inicializar
-    renderizarBotones();
+        let externalUrl = p.url ? p.url.replace("{query}", encodedQuery) : "#";
+        if (p.id === "pubmed_api") externalUrl = `https://pubmed.ncbi.nlm.nih.gov/?term=${encodedQuery}`;
+        if (p.id === "wikipedia") externalUrl = `https://es.wikipedia.org/w/index.php?search=${encodedQuery}`;
+        if (p.id === "openalex") externalUrl = `https://openalex.org/works?page=1&filter=default.search:${encodedQuery}`;
+        if (p.id === "crossref") externalUrl = `https://search.crossref.org/?q=${encodedQuery}`;
+
+        panel.innerHTML = `
+            <div class="screen-header">
+                <div>${p.nombre} <span class="screen-badge">${p.badge}</span></div>
+                <a class="btn-external" href="${externalUrl}" target="_blank">Abrir fuera ↗</a>
+            </div>
+            <div class="screen-body" id="body-${p.id}">
+                <div class="empty-state">Cargando resultados...</div>
+            </div>
+        `;
+        grid.appendChild(panel);
+
+        const bodyEl = document.getElementById(`body-${p.id}`);
+
+        if (p.tipo === "iframe") {
+            bodyEl.style.padding = "0";
+            bodyEl.innerHTML = `<iframe src="${externalUrl}" loading="lazy"></iframe>`;
+        } else {
+            // Cargar resultados en vivo mediante APIs públicas
+            if (p.id === "wikipedia") buscarWikipedia(encodedQuery, bodyEl);
+            if (p.id === "pubmed_api") buscarEuropePMC(encodedQuery, bodyEl);
+            if (p.id === "openalex") buscarOpenAlex(encodedQuery, bodyEl);
+            if (p.id === "crossref") buscarCrossRef(encodedQuery, bodyEl);
+        }
+    }
+
+    async function buscarWikipedia(q, el) {
+        try {
+            const res = await fetch(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${q}&format=json&origin=*&srlimit=10`);
+            const data = await res.json();
+            const items = data.query.search;
+            if (!items.length) { el.innerHTML = `<div class="empty-state">Sin resultados.</div>`; return; }
+            el.innerHTML = items.map(i => `
+                <div class="result-item">
+                    <a href="https://es.wikipedia.org/wiki/${encodeURIComponent(i.title)}" target="_blank">${i.title}</a>
+                    <div class="result-snippet">${i.snippet}...</div>
+                </div>
+            `).join("");
+        } catch {
+            el.innerHTML = `<div class="empty-state">Error al cargar Wikipedia.</div>`;
+        }
+    }
+
+    async function buscarEuropePMC(q, el) {
+        try {
+            const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&format=json&pageSize=10`);
+            const data = await res.json();
+            const items = data.resultList.result;
+            if (!items.length) { el.innerHTML = `<div class="empty-state">Sin resultados.</div>`; return; }
+            el.innerHTML = items.map(i => `
+                <div class="result-item">
+                    <a href="https://europepmc.org/article/${i.source}/${i.id}" target="_blank">${i.title}</a>
+                    <div class="result-meta">${i.authorString || 'Autores no listados'} • ${i.pubYear || ''} • ${i.journalTitle || ''}</div>
+                </div>
+            `).join("");
+        } catch {
+            el.innerHTML = `<div class="empty-state">Error al cargar Europe PMC / PubMed.</div>`;
+        }
+    }
+
+    async function buscarOpenAlex(q, el) {
+        try {
+            const res = await fetch(`https://api.openalex.org/works?search=${q}&per-page=10`);
+            const data = await res.json();
+            const items = data.results;
+            if (!items.length) { el.innerHTML = `<div class="empty-state">Sin resultados.</div>`; return; }
+            el.innerHTML = items.map(i => {
+                const url = i.doi || i.id;
+                const autores = i.authorships ? i.authorships.slice(0, 3).map(a => a.author.display_name).join(", ") : "";
+                return `
+                    <div class="result-item">
+                        <a href="${url}" target="_blank">${i.title || 'Sin título'}</a>
+                        <div class="result-meta">${autores} • ${i.publication_year || ''} • Citas: ${i.cited_by_count}</div>
+                    </div>
+                `;
+            }).join("");
+        } catch {
+            el.innerHTML = `<div class="empty-state">Error al cargar OpenAlex.</div>`;
+        }
+    }
+
+    async function buscarCrossRef(q, el) {
+        try {
+            const res = await fetch(`https://api.crossref.org/works?query=${q}&rows=10`);
+            const data = await res.json();
+            const items = data.message.items;
+            if (!items.length) { el.innerHTML = `<div class="empty-state">Sin resultados.</div>`; return; }
+            el.innerHTML = items.map(i => `
+                <div class="result-item">
+                    <a href="${i.URL}" target="_blank">${i.title ? i.title[0] : 'Sin título'}</a>
+                    <div class="result-meta">${i['container-title'] ? i['container-title'][0] : ''} • ${i.published?.['date-parts']?.[0]?.[0] || ''} • DOI: ${i.DOI}</div>
+                </div>
+            `).join("");
+        } catch {
+            el.innerHTML = `<div class="empty-state">Error al cargar CrossRef.</div>`;
+        }
+    }
 </script>
 
 </body>
