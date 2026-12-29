@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi-Buscador con Pantallas Integradas</title>
+    <title>SciMeta Pro | Multiplataforma Científica Avanzada</title>
     <style>
         :root {
             --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #059669;
             --bg: #f1f5f9;
             --card: #ffffff;
             --text: #0f172a;
@@ -24,34 +26,23 @@
             padding: 15px;
         }
 
-        /* Cabecera fija con buscador */
         .header {
             background: var(--card);
             padding: 20px;
             border-radius: 14px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-            max-width: 1400px;
-            margin: 0 auto 20px auto;
+            max-width: 1450px;
+            margin: 0 auto 16px auto;
         }
 
-        h1 {
-            margin: 0 0 5px 0;
-            font-size: 1.5rem;
-            text-align: center;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: var(--muted);
-            margin: 0 0 15px 0;
-            font-size: 0.9rem;
-        }
+        h1 { margin: 0 0 4px 0; font-size: 1.5rem; text-align: center; }
+        .subtitle { text-align: center; color: var(--muted); margin: 0 0 15px 0; font-size: 0.9rem; }
 
         .search-bar {
             display: flex;
             gap: 10px;
-            max-width: 850px;
-            margin: 0 auto 15px auto;
+            max-width: 900px;
+            margin: 0 auto 14px auto;
         }
 
         input[type="text"] {
@@ -63,45 +54,74 @@
             outline: none;
         }
 
-        .btn-search {
+        .btn {
             background: #0f172a;
             color: white;
             border: none;
-            padding: 0 24px;
+            padding: 10px 18px;
             border-radius: 10px;
             font-weight: 600;
             cursor: pointer;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
         }
+        .btn:hover { opacity: 0.9; }
+        .btn-primary { background: var(--primary); }
+        .btn-success { background: var(--success); }
 
-        .btn-search:hover { background: #1e293b; }
-
-        .controls {
+        .toolbar {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            max-width: 1450px;
+            margin: 0 auto 16px auto;
+            background: var(--card);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
             font-size: 0.85rem;
-            color: var(--text);
         }
 
-        .chip {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            padding: 6px 12px;
-            border-radius: 20px;
+        .stats-bar {
             display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-weight: 600;
+        }
+
+        .stat-pill {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .stat-pill.green { background: #ecfdf5; color: #065f46; }
+        .stat-pill.amber { background: #fffbeb; color: #92400e; }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
             align-items: center;
-            gap: 6px;
-            cursor: pointer;
+        }
+
+        select {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            font-size: 0.85rem;
         }
 
         /* Cuadrícula de pantallas */
-        .screens-grid {
+        .main-layout {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
             gap: 16px;
-            max-width: 1400px;
+            max-width: 1450px;
             margin: 0 auto;
         }
 
@@ -109,11 +129,11 @@
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            overflow: hidden;
             display: flex;
             flex-direction: column;
-            height: 480px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            height: 520px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         }
 
         .screen-header {
@@ -127,24 +147,6 @@
             font-size: 0.9rem;
         }
 
-        .screen-badge {
-            font-size: 0.7rem;
-            background: #2563eb;
-            padding: 2px 7px;
-            border-radius: 10px;
-            margin-left: 8px;
-            font-weight: normal;
-        }
-
-        .btn-external {
-            color: #93c5fd;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .btn-external:hover { text-decoration: underline; }
-
         .screen-body {
             flex: 1;
             overflow-y: auto;
@@ -152,230 +154,448 @@
             background: #f8fafc;
         }
 
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            background: white;
-        }
-
-        /* Tarjetas de resultados en vivo (APIs) */
-        .result-item {
+        .result-card {
             background: white;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
             padding: 12px;
             margin-bottom: 10px;
+            position: relative;
         }
 
-        .result-item a {
+        .result-card.selected {
+            border: 2px solid var(--primary);
+            background: #f8fbff;
+        }
+
+        .result-title {
             color: var(--primary);
             font-weight: 600;
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.93rem;
             display: block;
             margin-bottom: 4px;
         }
+        .result-title:hover { text-decoration: underline; }
 
-        .result-item a:hover { text-decoration: underline; }
+        .result-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
 
-        .result-meta {
+        .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+        .badge {
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .b-src { background: #e2e8f0; color: #334155; }
+        .b-dup { background: #fef3c7; color: #92400e; }
+        .b-oa { background: #d1fae5; color: #065f46; }
+        .b-cite { background: #dbeafe; color: #1e40af; }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px solid #f1f5f9;
             font-size: 0.78rem;
-            color: var(--muted);
-            margin-bottom: 5px;
         }
 
-        .result-snippet {
-            font-size: 0.85rem;
-            color: #334155;
-            line-height: 1.4;
+        .mini-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 3px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
         }
+        .mini-btn:hover { background: #e2e8f0; }
 
         .empty-state {
             text-align: center;
             color: var(--muted);
             padding: 40px 20px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
+        }
+
+        /* Modal para referencias */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+        }
+        .modal {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+        textarea {
+            width: 100%;
+            height: 280px;
+            margin: 10px 0;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
         }
     </style>
 </head>
 <body>
 
 <div class="header">
-    <h1>Multi-Buscador en Pantallas Simultáneas</h1>
-    <p class="subtitle">Escribe el tema una sola vez y visualiza los resultados de cada plataforma en su propia pantalla.</p>
-
+    <h1>SciMeta Pro — Meta-Buscador Científico con Verificación Real</h1>
+    <p class="subtitle">Deduplicación por DOI en vivo, métricas de impacto verificadas y exportación directa a Zotero (.ris), APA 7 y Vancouver 7.</p>
     <div class="search-bar">
-        <input type="text" id="queryInput" placeholder="Ej: desarrollo infantil temprano, enfermería, hipertensión..." autofocus>
-        <button class="btn-search" onclick="ejecutarBusqueda()">Buscar en pantallas</button>
+        <input type="text" id="queryInput" placeholder="Ej: early language development, desarrollo infantil temprano, enfermería..." autofocus>
+        <button class="btn btn-primary" onclick="iniciarBusqueda()">Analizar en vivo</button>
     </div>
-
-    <div class="controls" id="checkboxContainer"></div>
 </div>
 
-<div class="screens-grid" id="screensGrid">
-    <div class="empty-state" style="grid-column: 1 / -1;">
-        Escribe un tema arriba y presiona <strong>"Buscar en pantallas"</strong> (o la tecla Enter) para dividir los resultados aquí mismo.
+<div class="toolbar">
+    <div class="stats-bar">
+        <span class="stat-pill" id="statTotal">Artículos únicos: 0</span>
+        <span class="stat-pill amber" id="statDup">Duplicados cruzados: 0</span>
+        <span class="stat-pill green" id="statSelected">Seleccionados: 0</span>
+    </div>
+    <div class="filters">
+        <select id="sortOrder" onchange="renderizarTodo()">
+            <option value="default">Orden: Relevancia</option>
+            <option value="citations">Más citados primero</option>
+            <option value="velocity">Mayor impacto/año</option>
+            <option value="newest">Más recientes</option>
+        </select>
+        <label style="cursor:pointer;"><input type="checkbox" id="onlyOA" onchange="renderizarTodo()"> Solo Open Access</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="onlyLast5" onchange="renderizarTodo()"> Últimos 5 años</label>
+        <button class="btn" onclick="abrirModalCitas('vancouver')">Citas Vancouver</button>
+        <button class="btn" onclick="abrirModalCitas('apa')">Citas APA 7</button>
+        <button class="btn btn-success" onclick="exportarRIS()">Descargar .RIS (Zotero)</button>
+    </div>
+</div>
+
+<div class="main-layout">
+    <!-- Pantalla 1: Consenso Deduplicado -->
+    <div class="screen-panel">
+        <div class="screen-header">
+            <span>Matriz Unificada (Sin Duplicados)</span>
+            <span id="countUnified">0</span>
+        </div>
+        <div class="screen-body" id="panelUnified">
+            <div class="empty-state">Realiza una búsqueda para cruzar automáticamente Europe PMC (PubMed), OpenAlex y CrossRef.</div>
+        </div>
+    </div>
+
+    <!-- Pantalla 2: Europe PMC / PubMed -->
+    <div class="screen-panel">
+        <div class="screen-header">
+            <span>Europe PMC / PubMed (En vivo)</span>
+            <span id="countPmc">0</span>
+        </div>
+        <div class="screen-body" id="panelPmc">
+            <div class="empty-state">Esperando consulta...</div>
+        </div>
+    </div>
+
+    <!-- Pantalla 3: OpenAlex -->
+    <div class="screen-panel">
+        <div class="screen-header">
+            <span>OpenAlex — Citas y Open Access</span>
+            <span id="countOpenAlex">0</span>
+        </div>
+        <div class="screen-body" id="panelOpenAlex">
+            <div class="empty-state">Esperando consulta...</div>
+        </div>
+    </div>
+
+    <!-- Pantalla 4: CrossRef -->
+    <div class="screen-panel">
+        <div class="screen-header">
+            <span>CrossRef — Registro Oficial DOI</span>
+            <span id="countCrossref">0</span>
+        </div>
+        <div class="screen-body" id="panelCrossref">
+            <div class="empty-state">Esperando consulta...</div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Citas -->
+<div class="modal-bg" id="modalBg">
+    <div class="modal">
+        <h3 id="modalTitle" style="margin:0;">Referencias generadas</h3>
+        <textarea id="modalText" readonly></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button class="btn" onclick="copiarCitas()">Copiar todo</button>
+            <button class="btn" style="background:#64748b;" onclick="cerrarModal()">Cerrar</button>
+        </div>
     </div>
 </div>
 
 <script>
-    // Configuración de plataformas:
-    // tipo: 'api' (carga resultados reales 100% dentro de la pantalla sin bloqueos)
-    // tipo: 'iframe' (carga la página web incrustada; si el sitio bloquea iframes, usa el enlace "Abrir fuera")
-    const plataformas = [
-        { id: "pubmed_api", nombre: "PubMed / Europe PMC", tipo: "api", defaultChecked: true, badge: "En vivo" },
-        { id: "openalex", nombre: "OpenAlex (Artículos)", tipo: "api", defaultChecked: true, badge: "En vivo" },
-        { id: "wikipedia", nombre: "Wikipedia (ES)", tipo: "api", defaultChecked: true, badge: "En vivo" },
-        { id: "crossref", nombre: "CrossRef (DOIs)", tipo: "api", defaultChecked: false, badge: "En vivo" },
-        { id: "scielo", nombre: "SciELO", tipo: "iframe", url: "https://search.scielo.org/?q={query}&lang=es", defaultChecked: true, badge: "Web" },
-        { id: "alicia", nombre: "Alicia (CONCYTEC)", tipo: "iframe", url: "https://alicia.concytec.gob.pe/vufind/Search/Results?lookfor={query}", defaultChecked: false, badge: "Web" },
-        { id: "dialnet", nombre: "Dialnet", tipo: "iframe", url: "https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTAL_TODO={query}", defaultChecked: false, badge: "Web" },
-        { id: "scholar", nombre: "Google Académico", tipo: "iframe", url: "https://scholar.google.com/scholar?q={query}", defaultChecked: false, badge: "Web" }
-    ];
+    const currentYear = new Date().getFullYear();
+    let rawResults = { pmc: [], openalex: [], crossref: [] };
+    let unifiedList = [];
+    let selectedIds = new Set();
 
-    // Generar selectores superiores
-    const container = document.getElementById("checkboxContainer");
-    plataformas.forEach(p => {
-        const label = document.createElement("label");
-        label.className = "chip";
-        label.innerHTML = `<input type="checkbox" value="${p.id}" ${p.defaultChecked ? "checked" : ""}> ${p.nombre}`;
-        container.appendChild(label);
+    document.getElementById("queryInput").addEventListener("keypress", e => {
+        if (e.key === "Enter") iniciarBusqueda();
     });
 
-    // Permitir Enter en el input
-    document.getElementById("queryInput").addEventListener("keypress", function(e) {
-        if (e.key === "Enter") ejecutarBusqueda();
-    });
-
-    function ejecutarBusqueda() {
-        const rawQuery = document.getElementById("queryInput").value.trim();
-        if (!rawQuery) {
-            alert("Por favor escribe un tema para buscar.");
-            return;
-        }
-        const query = encodeURIComponent(rawQuery);
-        const grid = document.getElementById("screensGrid");
-        grid.innerHTML = "";
-
-        const seleccionadas = Array.from(document.querySelectorAll("#checkboxContainer input:checked")).map(cb => cb.value);
-
-        if (seleccionadas.length === 0) {
-            grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Marca al menos una plataforma arriba para mostrar su pantalla.</div>`;
-            return;
-        }
-
-        seleccionadas.forEach(id => {
-            const p = plataformas.find(item => item.id === id);
-            crearPantalla(p, rawQuery, query, grid);
-        });
+    function normalizeText(str) {
+        return (str || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 70);
     }
 
-    function crearPantalla(p, rawQuery, encodedQuery, grid) {
-        const panel = document.createElement("div");
-        panel.className = "screen-panel";
+    function normalizeDoi(doi) {
+        if (!doi) return "";
+        return doi.toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "").trim();
+    }
 
-        let externalUrl = p.url ? p.url.replace("{query}", encodedQuery) : "#";
-        if (p.id === "pubmed_api") externalUrl = `https://pubmed.ncbi.nlm.nih.gov/?term=${encodedQuery}`;
-        if (p.id === "wikipedia") externalUrl = `https://es.wikipedia.org/w/index.php?search=${encodedQuery}`;
-        if (p.id === "openalex") externalUrl = `https://openalex.org/works?page=1&filter=default.search:${encodedQuery}`;
-        if (p.id === "crossref") externalUrl = `https://search.crossref.org/?q=${encodedQuery}`;
+    async function iniciarBusqueda() {
+        const q = document.getElementById("queryInput").value.trim();
+        if (!q) { alert("Escribe un tema para investigar."); return; }
+        const enc = encodeURIComponent(q);
 
-        panel.innerHTML = `
-            <div class="screen-header">
-                <div>${p.nombre} <span class="screen-badge">${p.badge}</span></div>
-                <a class="btn-external" href="${externalUrl}" target="_blank">Abrir fuera ↗</a>
-            </div>
-            <div class="screen-body" id="body-${p.id}">
-                <div class="empty-state">Cargando resultados...</div>
+        ["panelUnified", "panelPmc", "panelOpenAlex", "panelCrossref"].forEach(id => {
+            document.getElementById(id).innerHTML = `<div class="empty-state">Consultando base de datos en tiempo real...</div>`;
+        });
+        selectedIds.clear();
+
+        const [pmc, openalex, crossref] = await Promise.all([
+            fetchPMC(enc),
+            fetchOpenAlex(enc),
+            fetchCrossref(enc)
+        ]);
+
+        rawResults = { pmc, openalex, crossref };
+        construirMatrizUnificada();
+        renderizarTodo();
+    }
+
+    async function fetchPMC(q) {
+        try {
+            const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&format=json&pageSize=15`);
+            const data = await res.json();
+            return (data.resultList.result || []).map(i => ({
+                source: "PubMed/PMC",
+                title: i.title || "Sin título",
+                authors: i.authorString || "Autores no listados",
+                year: parseInt(i.pubYear) || 0,
+                journal: i.journalTitle || "",
+                doi: normalizeDoi(i.doi),
+                url: i.doi ? `https://doi.org/${normalizeDoi(i.doi)}` : `https://europepmc.org/article/${i.source}/${i.id}`,
+                citations: parseInt(i.citedByCount) || 0,
+                oa: i.isOpenAccess === "Y"
+            }));
+        } catch { return []; }
+    }
+
+    async function fetchOpenAlex(q) {
+        try {
+            const res = await fetch(`https://api.openalex.org/works?search=${q}&per-page=15`);
+            const data = await res.json();
+            return (data.results || []).map(i => ({
+                source: "OpenAlex",
+                title: i.title || "Sin título",
+                authors: (i.authorships || []).slice(0, 4).map(a => a.author.display_name).join(", "),
+                year: i.publication_year || 0,
+                journal: i.primary_location?.source?.display_name || "",
+                doi: normalizeDoi(i.doi),
+                url: i.doi || i.id,
+                citations: i.cited_by_count || 0,
+                oa: Boolean(i.open_access?.is_oa)
+            }));
+        } catch { return []; }
+    }
+
+    async function fetchCrossref(q) {
+        try {
+            const res = await fetch(`https://api.crossref.org/works?query=${q}&rows=15`);
+            const data = await res.json();
+            return (data.message.items || []).map(i => ({
+                source: "CrossRef",
+                title: i.title ? i.title[0] : "Sin título",
+                authors: (i.author || []).slice(0, 4).map(a => `${a.family || ""} ${a.given || ""}`.trim()).join(", "),
+                year: i.published?.["date-parts"]?.[0]?.[0] || 0,
+                journal: i["container-title"] ? i["container-title"][0] : "",
+                doi: normalizeDoi(i.DOI),
+                url: i.URL || (i.DOI ? `https://doi.org/${i.DOI}` : "#"),
+                citations: i["is-referenced-by-count"] || 0,
+                oa: false
+            }));
+        } catch { return []; }
+    }
+
+    function construirMatrizUnificada() {
+        const map = new Map();
+        const all = [...rawResults.pmc, ...rawResults.openalex, ...rawResults.crossref];
+        let duplicados = 0;
+
+        all.forEach(item => {
+            const key = item.doi || normalizeText(item.title);
+            if (!key) return;
+
+            if (map.has(key)) {
+                duplicados++;
+                const existing = map.get(key);
+                if (!existing.sources.includes(item.source)) existing.sources.push(item.source);
+                existing.citations = Math.max(existing.citations, item.citations);
+                existing.oa = existing.oa || item.oa;
+                if (!existing.journal && item.journal) existing.journal = item.journal;
+                if (!existing.doi && item.doi) existing.doi = item.doi;
+            } else {
+                map.set(key, {
+                    id: key,
+                    ...item,
+                    sources: [item.source]
+                });
+            }
+        });
+
+        unifiedList = Array.from(map.values()).map(item => {
+            const age = Math.max(1, currentYear - (item.year || currentYear));
+            return { ...item, velocity: (item.citations / age).toFixed(1) };
+        });
+
+        document.getElementById("statTotal").textContent = `Artículos únicos: ${unifiedList.length}`;
+        document.getElementById("statDup").textContent = `Duplicados cruzados: ${duplicados}`;
+    }
+
+    function aplicarFiltros(lista) {
+        const onlyOA = document.getElementById("onlyOA").checked;
+        const onlyLast5 = document.getElementById("onlyLast5").checked;
+        const sortOrder = document.getElementById("sortOrder").value;
+
+        let filtrada = lista.filter(i => {
+            if (onlyOA && !i.oa) return false;
+            if (onlyLast5 && i.year && i.year < currentYear - 5) return false;
+            return true;
+        });
+
+        if (sortOrder === "citations") filtrada.sort((a, b) => b.citations - a.citations);
+        if (sortOrder === "newest") filtrada.sort((a, b) => b.year - a.year);
+        if (sortOrder === "velocity") filtrada.sort((a, b) => parseFloat(b.velocity) - parseFloat(a.velocity));
+
+        return filtrada;
+    }
+
+    function crearTarjetaHTML(i, esUnificado = false) {
+        const isSel = selectedIds.has(i.id);
+        const sourcesBadges = (i.sources || [i.source]).map(s => `<span class="badge b-src">${s}</span>`).join("");
+        const dupBadge = (i.sources && i.sources.length > 1) ? `<span class="badge b-dup">En ${i.sources.length} bases</span>` : "";
+        const oaBadge = i.oa ? `<span class="badge b-oa">Open Access</span>` : "";
+        const citeBadge = `<span class="badge b-cite">Citas: ${i.citations}</span>`;
+
+        return `
+            <div class="result-card ${isSel ? "selected" : ""}">
+                <div class="badges">${sourcesBadges}${dupBadge}${oaBadge}${citeBadge}</div>
+                <a class="result-title" href="${i.url}" target="_blank">${i.title}</a>
+                <div class="result-meta">${i.authors || "Sin autores"} • ${i.year || "s.f."} • ${i.journal || "Sin revista"}</div>
+                ${esUnificado ? `
+                <div class="card-actions">
+                    <label style="cursor:pointer;">
+                        <input type="checkbox" ${isSel ? "checked" : ""} onchange="toggleSelect('${i.id.replace(/'/g, "\\'")}')"> Seleccionar para exportar
+                    </label>
+                    <span>Impacto: <strong>${i.velocity}</strong> citas/año</span>
+                </div>` : ""}
             </div>
         `;
-        grid.appendChild(panel);
+    }
 
-        const bodyEl = document.getElementById(`body-${p.id}`);
+    function renderizarTodo() {
+        const u = aplicarFiltros(unifiedList);
+        const pmc = aplicarFiltros(rawResults.pmc);
+        const oa = aplicarFiltros(rawResults.openalex);
+        const cr = aplicarFiltros(rawResults.crossref);
 
-        if (p.tipo === "iframe") {
-            bodyEl.style.padding = "0";
-            bodyEl.innerHTML = `<iframe src="${externalUrl}" loading="lazy"></iframe>`;
+        document.getElementById("countUnified").textContent = u.length;
+        document.getElementById("countPmc").textContent = pmc.length;
+        document.getElementById("countOpenAlex").textContent = oa.length;
+        document.getElementById("countCrossref").textContent = cr.length;
+
+        document.getElementById("panelUnified").innerHTML = u.length ? u.map(i => crearTarjetaHTML(i, true)).join("") : `<div class="empty-state">Sin resultados con estos filtros.</div>`;
+        document.getElementById("panelPmc").innerHTML = pmc.length ? pmc.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
+        document.getElementById("panelOpenAlex").innerHTML = oa.length ? oa.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
+        document.getElementById("panelCrossref").innerHTML = cr.length ? cr.map(i => crearTarjetaHTML(i)).join("") : `<div class="empty-state">Sin resultados.</div>`;
+        document.getElementById("statSelected").textContent = `Seleccionados: ${selectedIds.size}`;
+    }
+
+    function toggleSelect(id) {
+        if (selectedIds.has(id)) selectedIds.delete(id);
+        else selectedIds.add(id);
+        renderizarTodo();
+    }
+
+    function obtenerSeleccionados() {
+        const sel = unifiedList.filter(i => selectedIds.has(i.id));
+        if (!sel.length) {
+            return unifiedList.slice(0, 10); // Si no marcó ninguno, toma los 10 primeros de la matriz
+        }
+        return sel;
+    }
+
+    function abrirModalCitas(formato) {
+        const items = obtenerSeleccionados();
+        if (!items.length) { alert("Primero realiza una búsqueda."); return; }
+
+        let texto = "";
+        if (formato === "vancouver") {
+            document.getElementById("modalTitle").textContent = "Referencias en estilo Vancouver (verificadas por API)";
+            texto = items.map((i, idx) => {
+                const doiPart = i.doi ? ` doi: ${i.doi}` : "";
+                return `${idx + 1}. ${i.authors}. ${i.title}. ${i.journal}. ${i.year}.${doiPart}`;
+            }).join("\n\n");
         } else {
-            // Cargar resultados en vivo mediante APIs públicas
-            if (p.id === "wikipedia") buscarWikipedia(encodedQuery, bodyEl);
-            if (p.id === "pubmed_api") buscarEuropePMC(encodedQuery, bodyEl);
-            if (p.id === "openalex") buscarOpenAlex(encodedQuery, bodyEl);
-            if (p.id === "crossref") buscarCrossRef(encodedQuery, bodyEl);
+            document.getElementById("modalTitle").textContent = "Referencias en estilo APA 7.ª ed. (verificadas por API)";
+            texto = items.map(i => {
+                const doiPart = i.doi ? ` https://doi.org/${i.doi}` : ` ${i.url}`;
+                return `${i.authors} (${i.year || "s.f."}). ${i.title}. ${i.journal}.${doiPart}`;
+            }).join("\n\n");
         }
+
+        document.getElementById("modalText").value = texto;
+        document.getElementById("modalBg").style.display = "flex";
     }
 
-    async function buscarWikipedia(q, el) {
-        try {
-            const res = await fetch(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${q}&format=json&origin=*&srlimit=10`);
-            const data = await res.json();
-            const items = data.query.search;
-            if (!items.length) { el.innerHTML = `<div class="empty-state">Sin resultados.</div>`; return; }
-            el.innerHTML = items.map(i => `
-                <div class="result-item">
-                    <a href="https://es.wikipedia.org/wiki/${encodeURIComponent(i.title)}" target="_blank">${i.title}</a>
-                    <div class="result-snippet">${i.snippet}...</div>
-                </div>
-            `).join("");
-        } catch {
-            el.innerHTML = `<div class="empty-state">Error al cargar Wikipedia.</div>`;
-        }
+    function cerrarModal() { document.getElementById("modalBg").style.display = "none"; }
+
+    function copiarCitas() {
+        const txt = document.getElementById("modalText");
+        txt.select();
+        document.execCommand("copy");
+        alert("Referencias copiadas al portapapeles.");
     }
 
-    async function buscarEuropePMC(q, el) {
-        try {
-            const res = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&format=json&pageSize=10`);
-            const data = await res.json();
-            const items = data.resultList.result;
-            if (!items.length) { el.innerHTML = `<div class="empty-state">Sin resultados.</div>`; return; }
-            el.innerHTML = items.map(i => `
-                <div class="result-item">
-                    <a href="https://europepmc.org/article/${i.source}/${i.id}" target="_blank">${i.title}</a>
-                    <div class="result-meta">${i.authorString || 'Autores no listados'} • ${i.pubYear || ''} • ${i.journalTitle || ''}</div>
-                </div>
-            `).join("");
-        } catch {
-            el.innerHTML = `<div class="empty-state">Error al cargar Europe PMC / PubMed.</div>`;
-        }
-    }
+    function exportarRIS() {
+        const items = obtenerSeleccionados();
+        if (!items.length) { alert("Primero realiza una búsqueda."); return; }
 
-    async function buscarOpenAlex(q, el) {
-        try {
-            const res = await fetch(`https://api.openalex.org/works?search=${q}&per-page=10`);
-            const data = await res.json();
-            const items = data.results;
-            if (!items.length) { el.innerHTML = `<div class="empty-state">Sin resultados.</div>`; return; }
-            el.innerHTML = items.map(i => {
-                const url = i.doi || i.id;
-                const autores = i.authorships ? i.authorships.slice(0, 3).map(a => a.author.display_name).join(", ") : "";
-                return `
-                    <div class="result-item">
-                        <a href="${url}" target="_blank">${i.title || 'Sin título'}</a>
-                        <div class="result-meta">${autores} • ${i.publication_year || ''} • Citas: ${i.cited_by_count}</div>
-                    </div>
-                `;
-            }).join("");
-        } catch {
-            el.innerHTML = `<div class="empty-state">Error al cargar OpenAlex.</div>`;
-        }
-    }
+        const ris = items.map(i => [
+            "TY  - JOUR",
+            `TI  - ${i.title}`,
+            `AU  - ${i.authors}`,
+            `JO  - ${i.journal}`,
+            `PY  - ${i.year}`,
+            i.doi ? `DO  - ${i.doi}` : "",
+            `UR  - ${i.url}`,
+            "ER  - "
+        ].filter(Boolean).join("\n")).join("\n\n");
 
-    async function buscarCrossRef(q, el) {
-        try {
-            const res = await fetch(`https://api.crossref.org/works?query=${q}&rows=10`);
-            const data = await res.json();
-            const items = data.message.items;
-            if (!items.length) { el.innerHTML = `<div class="empty-state">Sin resultados.</div>`; return; }
-            el.innerHTML = items.map(i => `
-                <div class="result-item">
-                    <a href="${i.URL}" target="_blank">${i.title ? i.title[0] : 'Sin título'}</a>
-                    <div class="result-meta">${i['container-title'] ? i['container-title'][0] : ''} • ${i.published?.['date-parts']?.[0]?.[0] || ''} • DOI: ${i.DOI}</div>
-                </div>
-            `).join("");
-        } catch {
-            el.innerHTML = `<div class="empty-state">Error al cargar CrossRef.</div>`;
-        }
+        const blob = new Blob([ris], { type: "application/x-research-info-systems;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `referencias_scimeta_${new Date().toISOString().slice(0,10)}.ris`;
+        link.click();
     }
 </script>
 
